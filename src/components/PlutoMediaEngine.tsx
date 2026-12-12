@@ -9,7 +9,6 @@ import {
   type RefObject,
 } from "react";
 import {
-  ChevronDown,
   Disc3,
   Film,
   Loader2,
@@ -715,22 +714,6 @@ export default function PlutoMediaEngine({
             className="h-1 w-9 rounded-full bg-white/45 transition hover:bg-white/75"
           />
         </div>
-      )}
-
-      {/* Top Left Mini Button */}
-      {!mini && onMinimize && (
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onMinimize();
-          }}
-          aria-label="Minimize to miniplayer"
-          className="mw-interactive apple-glass-pill absolute left-3 top-3 z-30 inline-flex items-center gap-1 rounded-full px-2.5 py-2 text-xs font-semibold text-white shadow-lg transition hover:bg-white/20"
-        >
-          <ChevronDown className="h-4 w-4" />
-          <span className="hidden sm:inline">Mini</span>
-        </button>
       )}
 
       {/* Top Right Song / Video Switcher & Refresh */}
