@@ -620,7 +620,7 @@ export default function PlutoMediaEngine({
             ? "pointer-events-none opacity-0"
             : showVideoFrame
               ? "z-10 opacity-100"
-              : "z-0 opacity-[0.02] pointer-events-none"
+              : "invisible z-0 opacity-0 pointer-events-none"
         }`}
       />
 

@@ -636,6 +636,8 @@ function PersistentPlayerOverlay({
   const prevVisualModeRef = useRef<string>(visualMode);
 
   const [liked, setLiked] = useState(false);
+  const scrollBaseRef = useRef(0);
+  const scrollOffsetRef = useRef(0);
 
   useEffect(() => {
     const syncLiked = () => setLiked(isTrackLiked(session.track.id));
@@ -653,9 +655,30 @@ function PersistentPlayerOverlay({
       box.style.width = `${Math.round(rect.width)}px`;
       box.style.height = `${Math.round(rect.height)}px`;
       box.style.visibility = "visible";
+      box.style.transform = "";
+      scrollBaseRef.current = window.scrollY;
+      scrollOffsetRef.current = 0;
     },
     []
   );
+
+  // Scrolling only moves the player with a compositor transform. Before, every
+  // scroll frame rewrote left/top/width/height and forced a full layout.
+  const applyScrollOffset = useCallback(() => {
+    const box = boxRef.current;
+    if (!box || draggingRef.current) return;
+    const delta = Math.round(window.scrollY - scrollBaseRef.current);
+    if (delta === scrollOffsetRef.current) return;
+    scrollOffsetRef.current = delta;
+    box.style.transform = delta === 0 ? "" : `translate3d(0, ${-delta}px, 0)`;
+  }, []);
+
+  const restoreScrollTransform = useCallback(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    const delta = scrollOffsetRef.current;
+    box.style.transform = delta === 0 ? "" : `translate3d(0, ${-delta}px, 0)`;
+  }, []);
 
   useLayoutEffect(() => {
     const modeChanged = prevVisualModeRef.current !== visualMode;
@@ -731,7 +754,7 @@ function PersistentPlayerOverlay({
       rafId = window.requestAnimationFrame(syncExpanded);
     }
 
-    window.addEventListener("scroll", syncExpanded, { passive: true });
+    window.addEventListener("scroll", applyScrollOffset, { passive: true });
     window.addEventListener("resize", syncExpanded);
     window.visualViewport?.addEventListener("resize", syncExpanded);
 
@@ -739,11 +762,11 @@ function PersistentPlayerOverlay({
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       ro?.disconnect();
       mo?.disconnect();
-      window.removeEventListener("scroll", syncExpanded);
+      window.removeEventListener("scroll", applyScrollOffset);
       window.removeEventListener("resize", syncExpanded);
       window.visualViewport?.removeEventListener("resize", syncExpanded);
     };
-  }, [visualMode, applyBoxGeometry, session.track.id]);
+  }, [visualMode, applyBoxGeometry, applyScrollOffset, session.track.id]);
 
   // Expanded swipe-down to minimize
   useEffect(() => {
@@ -764,6 +787,7 @@ function PersistentPlayerOverlay({
         : "none";
       box.style.transform = "";
       box.style.borderRadius = "";
+      restoreScrollTransform();
       if (animate) {
         window.setTimeout(() => {
           if (boxRef.current && !draggingRef.current) {
@@ -842,7 +866,7 @@ function PersistentPlayerOverlay({
       box.removeEventListener("touchend", onTouchEnd);
       box.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, [visualMode, onMinimize]);
+  }, [visualMode, onMinimize, restoreScrollTransform]);
 
   const handlePointerStartMinimizeDrag = useCallback(
     (startX: number, startY: number) => {
@@ -884,6 +908,7 @@ function PersistentPlayerOverlay({
         } else if (locked) {
           box.style.transition = "transform 220ms cubic-bezier(0.22,1,0.36,1)";
           box.style.transform = "";
+          restoreScrollTransform();
           window.setTimeout(() => {
             if (boxRef.current && !draggingRef.current) {
               boxRef.current.style.transition = "none";
@@ -896,7 +921,7 @@ function PersistentPlayerOverlay({
       window.addEventListener("pointerup", onUp);
       window.addEventListener("pointercancel", onUp);
     },
-    [visualMode, onMinimize]
+    [visualMode, onMinimize, restoreScrollTransform]
   );
 
   // Miniplayer swipe-up expand / swipe-down dismiss
@@ -1020,7 +1045,7 @@ function PersistentPlayerOverlay({
       role={isMini ? "region" : undefined}
       aria-label={isMini ? "Miniplayer" : undefined}
       style={{ visibility: "hidden" }}
-      className={`fixed z-40 overflow-hidden ${
+      className={`fixed z-40 will-change-transform overflow-hidden ${
         isMini
           ? "apple-glass-elevated rounded-2xl shadow-[0_22px_55px_rgba(0,0,0,0.72)] ring-1 ring-white/15"
           : "rounded-2xl"

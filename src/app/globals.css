@@ -28,11 +28,6 @@
 html,
 body {
   background-color: var(--background);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(56, 189, 248, 0.1), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(99, 102, 241, 0.07), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 50% 105%, rgba(56, 189, 248, 0.06), transparent 60%);
-  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-urbanist), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: clip;
@@ -41,6 +36,20 @@ body {
   touch-action: pan-x pan-y;
   -webkit-touch-callout: none;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Paint the glow on a fixed layer instead of repainting the whole page on
+   every scroll frame (background-attachment: fixed was causing that). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(56, 189, 248, 0.1), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(99, 102, 241, 0.07), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 105%, rgba(56, 189, 248, 0.06), transparent 60%);
 }
 
 .font-serif-brand {
@@ -156,7 +165,7 @@ body {
 
 .home-card-row {
   content-visibility: auto;
-  contain-intrinsic-size: 0 360px;
+  contain-intrinsic-size: auto 340px;
 }
 
 /* Uniform Full-Width Cinema Hero */
@@ -505,7 +514,7 @@ html[data-focus-mode="keyboard"] :where(a, button, select):focus-visible {
 }
 
 .mw-hero-image {
-  animation: mw-hero-settle 420ms ease-out both;
+  animation: mw-hero-settle 520ms var(--mw-ease-out) both;
 }
 
 .mw-page-enter {
@@ -580,7 +589,7 @@ html[data-focus-mode="keyboard"] :where(a, button, select):focus-visible {
 }
 
 @keyframes mw-hero-settle {
-  from { opacity: 0.88; }
+  from { opacity: 0; }
   to { opacity: 1; }
 }
 
