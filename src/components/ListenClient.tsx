@@ -30,7 +30,6 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import MusicComments from "@/components/MusicComments";
 import { useGlobalPlayer } from "@/components/GlobalPlayerProvider";
 import type { MusicTrack, TrackPlaySession } from "@/lib/music-types";
 import {
@@ -437,57 +436,24 @@ export default function ListenClient({
             </p>
           )}
 
-          {/* Track Metadata & Actions Card */}
+          {/* Track actions */}
           <div className="flex flex-col gap-3 px-1 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3.5 min-w-0">
-              {track.thumbnail && (
-                <img
-                  src={track.thumbnail}
-                  alt={track.title}
-                  className="h-14 w-14 shrink-0 rounded-xl object-cover border border-white/15"
-                />
+            <h1 className="sr-only">{track.title}</h1>
+
+            <div className="flex min-w-0 items-center gap-1.5 text-[11px] font-medium text-white/45">
+              {track.album?.id ? (
+                <Link
+                  href={`/album/${encodeURIComponent(track.album.id)}`}
+                  className="inline-flex max-w-full items-center gap-1.5 truncate hover:text-white/80"
+                >
+                  <Disc3 className="h-3 w-3 shrink-0" />
+                  <span className="truncate">{track.album.name}</span>
+                </Link>
+              ) : (
+                <span className="truncate">
+                  {track.artists.map((a) => a.name).join(", ")}
+                </span>
               )}
-              <div className="min-w-0">
-                <h1 className="truncate text-base sm:text-xl font-bold text-[#f8fafc]">
-                  {track.title}
-                </h1>
-                <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#d9f45f]">
-                  {track.artists.map((artist, i) => (
-                    <span
-                      key={`${artist.name}-${i}`}
-                      className="inline-flex items-center"
-                    >
-                      {i > 0 && <span className="mr-1 text-white/40">,</span>}
-                      {artist.id ? (
-                        <Link
-                          href={`/artist/${encodeURIComponent(artist.id)}`}
-                          className="font-semibold hover:underline"
-                        >
-                          {artist.name}
-                        </Link>
-                      ) : (
-                        <span className="font-semibold">{artist.name}</span>
-                      )}
-                    </span>
-                  ))}
-                  {track.album?.name && (
-                    <>
-                      <span className="text-white/40">·</span>
-                      {track.album.id ? (
-                        <Link
-                          href={`/album/${encodeURIComponent(track.album.id)}`}
-                          className="inline-flex items-center gap-1 text-white/75 hover:text-white hover:underline"
-                        >
-                          <Disc3 className="h-3 w-3" />
-                          {track.album.name}
-                        </Link>
-                      ) : (
-                        <span className="text-white/75">{track.album.name}</span>
-                      )}
-                    </>
-                  )}
-                </div>
-              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -605,7 +571,6 @@ export default function ListenClient({
             </div>
           </div>
 
-          <MusicComments trackKey={track.id} title={track.title} />
         </div>
 
         {/* Right Sidebar: Up Next / Synced Lyrics / Related */}

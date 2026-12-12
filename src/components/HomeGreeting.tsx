@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Search, Heart } from "lucide-react";
+import { Search, Heart, User as UserIcon } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
 
 function greetingForHour(hour: number) {
@@ -39,8 +39,8 @@ export default function HomeGreeting() {
               className="h-full w-full object-cover"
             />
           ) : (
-            <span className="flex h-full w-full items-center justify-center bg-[#24242a] text-base font-bold text-white">
-              {name.charAt(0).toUpperCase()}
+            <span className="flex h-full w-full items-center justify-center bg-[#24242a] text-white/70">
+              <UserIcon className="h-5 w-5" strokeWidth={2} />
             </span>
           )}
         </Link>

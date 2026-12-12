@@ -4,7 +4,6 @@ import { Urbanist, Fraunces, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import NavigationProgress from "@/components/NavigationProgress";
-import PlutoLogo from "@/components/PlutoLogo";
 import { AuthProvider } from "@/components/AuthProvider";
 import { GlobalPlayerProvider } from "@/components/GlobalPlayerProvider";
 import BottomPillNav from "@/components/BottomPillNav";
@@ -79,20 +78,6 @@ export default function RootLayout({
             </Suspense>
             <Navbar />
             <main className="flex-1 w-full">{children}</main>
-            <footer className="mt-14 border-t border-white/[0.08] bg-white/[0.02] backdrop-blur-xl w-full pb-28">
-              <div className="flex w-full flex-col items-center justify-between gap-4 px-4 py-7 text-xs text-[#94a3b8] sm:flex-row sm:px-6 lg:px-10 xl:px-14">
-                <div className="flex flex-wrap items-center justify-center gap-2.5">
-                  <PlutoLogo className="h-6 w-6 shrink-0" />
-                  <span className="font-serif-brand text-base font-semibold tracking-tight">
-                    <span className="text-[#f8fafc]">Plu</span>
-                    <span className="italic text-[#d9f45f]">to</span>
-                  </span>
-                </div>
-                <p className="text-white/55">
-                  Millions of tracks, albums &amp; synced lyrics — free to stream.
-                </p>
-              </div>
-            </footer>
             <BottomPillNav />
           </GlobalPlayerProvider>
         </AuthProvider>

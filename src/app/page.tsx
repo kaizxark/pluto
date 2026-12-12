@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { getHomePrimaryFeed } from "@/lib/music-api";
-import HeroCarousel from "@/components/HeroCarousel";
 import HomeGreeting from "@/components/HomeGreeting";
 import HomeCardRow from "@/components/HomeCardRow";
 import ContinueListening from "@/components/ContinueListening";
@@ -28,7 +27,7 @@ const QUICK_GENRES = [
 ];
 
 export default async function HomePage() {
-  const { heroSlides, newDrops, top10 } = await getHomePrimaryFeed();
+  const { newDrops, top10 } = await getHomePrimaryFeed();
 
   return (
     <div className="mw-home-page-enter w-full pb-24">
@@ -52,8 +51,6 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
-
-        <HeroCarousel slides={heroSlides} />
 
         <div className="w-full space-y-9 px-5 sm:space-y-11 sm:px-6 lg:px-10 xl:px-14">
 
