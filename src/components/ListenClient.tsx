@@ -724,10 +724,7 @@ export default function ListenClient({
                         key={rt.id}
                         type="button"
                         onClick={() =>
-                          playTrack(rt, [rt, ...relatedTracks], {
-                            expand: true,
-                            navigate: true,
-                          })
+                          playTrack(rt, [rt, ...relatedTracks])
                         }
                         className="mw-interactive flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs hover:bg-white/[0.08]"
                       >

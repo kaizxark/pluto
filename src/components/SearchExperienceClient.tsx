@@ -443,10 +443,7 @@ export default function SearchExperienceClient({
                 <button
                   type="button"
                   onClick={() =>
-                    playTrack(topResult.track!, queueTracks, {
-                      expand: true,
-                      navigate: true,
-                    })
+                    playTrack(topResult.track!, queueTracks)
                   }
                   className="mw-interactive apple-glass-cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold"
                 >

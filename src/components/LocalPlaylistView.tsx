@@ -87,12 +87,7 @@ export default function LocalPlaylistView({ id }: { id: string }) {
               <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
                 <button
                   type="button"
-                  onClick={() =>
-                    playTrack(playlist.tracks[0], playlist.tracks, {
-                      expand: true,
-                      navigate: true,
-                    })
-                  }
+                  onClick={() => playTrack(playlist.tracks[0], playlist.tracks)}
                   className="mw-interactive hero-cta"
                 >
                   <Play className="h-4 w-4 fill-current" />
@@ -104,10 +99,7 @@ export default function LocalPlaylistView({ id }: { id: string }) {
                     const shuffled = [...playlist.tracks].sort(
                       () => Math.random() - 0.5
                     );
-                    playTrack(shuffled[0], shuffled, {
-                      expand: true,
-                      navigate: true,
-                    });
+                    playTrack(shuffled[0], shuffled);
                   }}
                   className="mw-interactive hero-dl"
                 >

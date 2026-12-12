@@ -43,13 +43,13 @@ export default function CollectionActions({
 
   const handlePlayAll = () => {
     if (tracks.length === 0) return;
-    playTrack(tracks[0], tracks, { expand: true, navigate: true });
+    playTrack(tracks[0], tracks);
   };
 
   const handleShufflePlay = () => {
     if (tracks.length === 0) return;
     const shuffled = [...tracks].sort(() => Math.random() - 0.5);
-    playTrack(shuffled[0], shuffled, { expand: true, navigate: true });
+    playTrack(shuffled[0], shuffled);
   };
 
   const handleToggleSave = () => {

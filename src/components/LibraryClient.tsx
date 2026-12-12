@@ -164,10 +164,7 @@ export default function LibraryClient({
           <button
             type="button"
             onClick={() =>
-              playTrack(likedTracks[0], likedTracks, {
-                expand: true,
-                navigate: true,
-              })
+              playTrack(likedTracks[0], likedTracks)
             }
             className="mw-interactive apple-glass-cta inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold"
           >

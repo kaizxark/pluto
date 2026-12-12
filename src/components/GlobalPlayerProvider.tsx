@@ -251,8 +251,11 @@ export function GlobalPlayerProvider({ children }: { children: ReactNode }) {
       customQueue?: MusicTrack[],
       opts?: { expand?: boolean; navigate?: boolean }
     ) => {
+      // Spotify behaviour: play starts audio in the miniplayer and keeps you on
+      // the page you are browsing. Only the song page opens the full player.
       const shouldNavigate = opts?.navigate ?? false;
-      const shouldExpand = opts?.expand ?? shouldNavigate;
+      const onListenPage = pathname.startsWith("/listen/");
+      const shouldExpand = opts?.expand ?? onListenPage;
       const queue =
         customQueue && customQueue.length > 0
           ? customQueue.some((t) => t.id === track.id)
@@ -289,9 +292,15 @@ export function GlobalPlayerProvider({ children }: { children: ReactNode }) {
 
       if (shouldNavigate) {
         router.push(`/listen/${encodeURIComponent(track.id)}`);
+      } else if (onListenPage) {
+        window.history.replaceState(
+          null,
+          "",
+          `/listen/${encodeURIComponent(track.id)}`
+        );
       }
     },
-    [hydrateSessionInBackground, router]
+    [hydrateSessionInBackground, router, pathname]
   );
 
   const switchTrackById = useCallback(

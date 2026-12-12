@@ -138,12 +138,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
               {current.playTrack ? (
                 <button
                   type="button"
-                  onClick={() =>
-                    playTrack(current.playTrack!, undefined, {
-                      expand: true,
-                      navigate: true,
-                    })
-                  }
+                  onClick={() => playTrack(current.playTrack!)}
                   className="mw-interactive hero-cta flex-1 sm:flex-none"
                 >
                   <Play className="h-4 w-4 fill-current" />

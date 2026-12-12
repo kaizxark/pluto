@@ -263,8 +263,7 @@ export default function ProfileClient() {
                       onClick={() =>
                         playTrack(
                           latest.track,
-                          history.map((h) => h.track),
-                          { expand: true, navigate: true }
+                          history.map((h) => h.track)
                         )
                       }
                       className="mw-interactive apple-glass-cta inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold"
