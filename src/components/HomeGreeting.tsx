@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search, Heart, User as UserIcon } from "lucide-react";
 import { useAuth } from "@/components/AuthProvider";
@@ -12,6 +13,13 @@ function greetingForHour(hour: number) {
 
 export default function HomeGreeting() {
   const { user } = useAuth();
+  // The time of day is only known in the browser, so set it after mount to
+  // keep the server and client HTML identical.
+  const [greeting, setGreeting] = useState("");
+
+  useEffect(() => {
+    setGreeting(greetingForHour(new Date().getHours()));
+  }, []);
 
   const name =
     (user?.user_metadata?.full_name as string | undefined)?.split(" ")[0] ||
@@ -45,8 +53,8 @@ export default function HomeGreeting() {
           )}
         </Link>
         <div>
-          <p className="text-[13px] font-medium text-white/55">
-            {greetingForHour(new Date().getHours())}
+          <p className="min-h-[1.1rem] text-[13px] font-medium text-white/55">
+            {greeting}
           </p>
           <h1 className="text-[26px] font-bold leading-tight tracking-tight text-white sm:text-[30px]">
             Hi, {name}
