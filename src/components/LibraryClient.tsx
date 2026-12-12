@@ -153,7 +153,7 @@ export default function LibraryClient({
             Your collection
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Library
+            My Music
           </h1>
           <p className="mt-1.5 max-w-xl text-sm text-white/60">
             Liked songs, custom playlists, saved releases, and offline audio saved on this device.

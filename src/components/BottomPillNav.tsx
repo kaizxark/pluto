@@ -57,7 +57,7 @@ export default function BottomPillNav() {
   const items = [
     { href: "/", label: "Home", active: isHome, icon: Home },
     { href: "/search", label: "Search", active: isSearch, icon: Search },
-    { href: "/library", label: "Library", active: isLibrary, icon: Library },
+    { href: "/library", label: "My Music", active: isLibrary, icon: Library },
     { href: "/profile", label: "Profile", active: isProfile, icon: User },
   ];
 
