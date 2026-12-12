@@ -10,6 +10,8 @@ import {
   LIBRARY_UPDATED_EVENT,
 } from "@/lib/library-storage";
 
+const genreCache = new Map<string, MusicCardItem[]>();
+
 export default function PersonalizedForYou() {
   const [genres, setGenres] = useState<string[]>([]);
   const [displayName, setDisplayName] = useState("you");
@@ -35,6 +37,12 @@ export default function PersonalizedForYou() {
       return;
     }
 
+    const cachedItems = genreCache.get(primaryGenre);
+    if (cachedItems) {
+      setItems(cachedItems);
+      return;
+    }
+
     const controller = new AbortController();
     const t = window.setTimeout(() => {
       if (!controller.signal.aborted) setLoading(true);
@@ -46,7 +54,9 @@ export default function PersonalizedForYou() {
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (controller.signal.aborted) return;
-        setItems(Array.isArray(data?.items) ? data.items.slice(0, 14) : []);
+        const nextItems = Array.isArray(data?.items) ? data.items.slice(0, 14) : [];
+        genreCache.set(primaryGenre, nextItems);
+        setItems(nextItems);
       })
       .catch(() => {})
       .finally(() => {

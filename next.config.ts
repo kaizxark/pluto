@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Keep pages you already visited in the client router cache so going back
+    // to them is instant instead of fetching the same data again.
+    staleTimes: {
+      dynamic: 300,
+      static: 600,
+    },
+  },
   images: {
     remotePatterns: [
       {
