@@ -258,10 +258,10 @@ export default function ListenClient({
           <div className="flex justify-center">
             <div
               id="pluto-player-slot"
-              className={`mw-watch-slot relative w-full rounded-2xl bg-black/80 ${
+              className={`mw-watch-slot relative w-full ${
                 playbackMode === "video"
-                  ? "aspect-video max-w-[56rem]"
-                  : "aspect-square max-w-[26rem]"
+                  ? "aspect-video max-w-[56rem] rounded-2xl bg-black"
+                  : "aspect-square max-w-[22rem]"
               }`}
             />
           </div>

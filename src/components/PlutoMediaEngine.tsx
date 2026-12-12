@@ -568,6 +568,7 @@ export default function PlutoMediaEngine({
   );
 
   const showVideoFrame = !isAudius && playbackMode === "video";
+  const showEngineModeSwitcher = false;
   const artistNames = track.artists.map((a) => a.name).join(", ");
 
   return (
@@ -575,7 +576,7 @@ export default function PlutoMediaEngine({
       className={`relative overflow-hidden bg-[#08080a] ${
         mini
           ? "h-full w-[78px] sm:w-[92px] shrink-0 cursor-pointer select-none"
-          : "h-full w-full rounded-2xl border border-white/[0.14] shadow-2xl"
+          : "h-full w-full"
       }`}
       onClick={mini && onExpand ? onExpand : undefined}
     >
@@ -670,7 +671,7 @@ export default function PlutoMediaEngine({
             </div>
           ) : (
             <div className="relative z-10 flex flex-col items-center justify-center gap-4 px-6 py-10 text-center">
-              <div className="relative h-44 w-44 sm:h-56 sm:w-56 md:h-64 md:w-64 overflow-hidden rounded-full border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+              <div className="relative h-52 w-52 sm:h-60 sm:w-60 overflow-hidden rounded-full shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
                 {track.thumbnail ? (
                   <img
                     src={track.thumbnail}
@@ -735,7 +736,7 @@ export default function PlutoMediaEngine({
       {/* Top Right Song / Video Switcher & Refresh */}
       {!mini && (
         <div className="absolute right-3 top-3 z-30 flex items-center gap-1.5">
-          {!isAudius && onPlaybackModeChange && (
+          {showEngineModeSwitcher && !isAudius && onPlaybackModeChange && (
             <div className="apple-glass-pill flex items-center rounded-full p-0.5 text-[11px] font-semibold">
               <button
                 type="button"

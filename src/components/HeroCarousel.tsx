@@ -41,7 +41,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                   src={slide.mobileImage}
                   alt=""
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 right-0 h-[78%] w-[48%] object-cover opacity-95"
+                  className="pointer-events-none absolute bottom-0 right-0 h-[72%] w-[44%] object-cover opacity-95"
                   style={{
                     maskImage:
                       "linear-gradient(to left, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 100%)",
@@ -51,14 +51,14 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 />
               )}
 
-              <div className="relative z-10 max-w-[62%]">
+              <div className="relative z-10 max-w-[64%] pb-1">
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1c1428]/60">
                   {slide.badge}
                 </p>
                 <h3 className="mt-1 text-[19px] font-extrabold leading-[1.15] tracking-tight text-[#15101f] sm:text-[21px]">
                   {slide.title}
                 </h3>
-                <p className="mt-1.5 line-clamp-2 text-[11px] font-medium leading-snug text-[#241a34]/75">
+                <p className="mt-1.5 line-clamp-2 min-h-[2.1rem] text-[11px] font-medium leading-snug text-[#241a34]/75">
                   {slide.description}
                 </p>
               </div>

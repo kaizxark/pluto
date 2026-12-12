@@ -31,7 +31,7 @@ export default async function HomePage() {
   const { heroSlides, newDrops, top10 } = await getHomePrimaryFeed();
 
   return (
-    <div className="mw-home-page-enter w-full pb-8">
+    <div className="mw-home-page-enter w-full pb-24">
       <HomeGreeting />
 
       <div className="mw-home-stagger mt-5 w-full space-y-8 sm:space-y-10">

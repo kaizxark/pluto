@@ -27,7 +27,7 @@ export default function Navbar() {
         </span>
       </Link>
 
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="hidden items-center gap-2 shrink-0 md:flex">
         <Link
           href="/search"
           aria-label="Search"
