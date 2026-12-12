@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     prefer_related_applications: false,
     orientation: "any",
-    background_color: "#05070c",
-    theme_color: "#05070c",
+    background_color: "#08080a",
+    theme_color: "#08080a",
     categories: ["entertainment", "music"],
     icons: [
       {

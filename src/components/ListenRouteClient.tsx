@@ -45,7 +45,7 @@ export default function ListenRouteClient({ id }: { id: string }) {
     return (
       <div className="flex min-h-[60vh] w-full flex-col items-center justify-center gap-4 px-6 text-center">
         <div className="apple-glass flex h-20 w-20 items-center justify-center rounded-2xl">
-          <Music className="h-9 w-9 text-[#7dd3fc]" />
+          <Music className="h-9 w-9 text-[#d9f45f]" />
         </div>
         <div className="space-y-1">
           <p className="text-base font-semibold text-[#f8fafc]">
@@ -68,7 +68,7 @@ export default function ListenRouteClient({ id }: { id: string }) {
   return (
     <div className="flex min-h-[60vh] w-full items-center justify-center px-6">
       <div className="apple-glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold text-[#f8fafc]">
-        <Loader2 className="h-4 w-4 animate-spin text-[#7dd3fc]" />
+        <Loader2 className="h-4 w-4 animate-spin text-[#d9f45f]" />
         <span>Loading track...</span>
       </div>
     </div>

@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
+  ArrowLeft,
   Check,
   Disc3,
   Download,
@@ -79,6 +81,7 @@ export default function ListenClient({
     minimizePlayer,
   } = useGlobalPlayer();
 
+  const router = useRouter();
   const [sessionBound, setSessionBound] = useState(false);
   const [sidebarTab, setSidebarTab] = useState<"queue" | "lyrics" | "related">(
     "queue"
@@ -222,6 +225,35 @@ export default function ListenClient({
     <div className="mw-page-enter w-full px-3.5 py-4 pb-28 sm:px-6 sm:py-6 lg:px-10 xl:px-14">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-8 xl:col-span-9 min-w-0">
+          <div className="flex items-center justify-between px-1 pb-1">
+            <button
+              type="button"
+              onClick={() =>
+                window.history.length > 1 ? router.back() : router.push("/")
+              }
+              aria-label="Go back"
+              className="mw-interactive flex h-10 w-10 items-center justify-center rounded-full bg-[#1b1b1f] text-white/85 ring-1 ring-white/[0.08] transition hover:bg-[#24242a] hover:text-white"
+            >
+              <ArrowLeft className="h-[18px] w-[18px]" strokeWidth={2.1} />
+            </button>
+            <span className="text-[13px] font-semibold text-white/70">
+              Now Playing
+            </span>
+            <button
+              type="button"
+              onClick={() => setLiked(toggleLikeTrack(track))}
+              aria-label={liked ? "Unlike song" : "Like song"}
+              className="mw-interactive flex h-10 w-10 items-center justify-center rounded-full bg-[#1b1b1f] text-white/85 ring-1 ring-white/[0.08] transition hover:bg-[#24242a] hover:text-white"
+            >
+              <Heart
+                className={`h-[18px] w-[18px] ${
+                  liked ? "fill-[#d9f45f] text-[#d9f45f]" : ""
+                }`}
+                strokeWidth={2.1}
+              />
+            </button>
+          </div>
+
           {/* Persistent overlay aligns over this square now-playing stage */}
           <div className="flex justify-center">
             <div
@@ -229,13 +261,13 @@ export default function ListenClient({
               className={`mw-watch-slot relative w-full rounded-2xl bg-black/80 ${
                 playbackMode === "video"
                   ? "aspect-video max-w-[56rem]"
-                  : "aspect-square max-w-[30rem]"
+                  : "aspect-square max-w-[26rem]"
               }`}
             />
           </div>
 
           {/* Liquid Glass Transport Deck */}
-          <div className="apple-glass space-y-3 rounded-2xl p-4">
+          <div className="space-y-3 px-1 py-1.5">
             {/* Interactive Seekbar */}
             <div className="flex items-center gap-3 text-[11px] font-mono text-white/60">
               <span className="w-10 text-right tabular-nums">
@@ -250,9 +282,9 @@ export default function ListenClient({
                   value={Math.min(playback.currentTime, Math.max(1, duration))}
                   onChange={(e) => seekTo(Number(e.target.value))}
                   aria-label="Seek track position"
-                  className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-[#38bdf8]"
+                  className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-[#d9f45f]"
                   style={{
-                    background: `linear-gradient(to right, #38bdf8 ${progressPct}%, rgba(255,255,255,0.14) ${progressPct}%)`,
+                    background: `linear-gradient(to right, #d9f45f ${progressPct}%, rgba(255,255,255,0.14) ${progressPct}%)`,
                   }}
                 />
               </div>
@@ -268,7 +300,7 @@ export default function ListenClient({
                   aria-label="Toggle shuffle"
                   className={`mw-interactive flex h-9 w-9 items-center justify-center rounded-full transition ${
                     shuffle
-                      ? "apple-glass-pill-active text-[#7dd3fc]"
+                      ? "apple-glass-pill-active text-[#d9f45f]"
                       : "text-white/60 hover:bg-white/[0.08] hover:text-white"
                   }`}
                 >
@@ -312,7 +344,7 @@ export default function ListenClient({
                   aria-label={`Repeat: ${repeatMode}`}
                   className={`mw-interactive flex h-9 w-9 items-center justify-center rounded-full transition ${
                     repeatMode !== "off"
-                      ? "apple-glass-pill-active text-[#7dd3fc]"
+                      ? "apple-glass-pill-active text-[#d9f45f]"
                       : "text-white/60 hover:bg-white/[0.08] hover:text-white"
                   }`}
                 >
@@ -334,9 +366,9 @@ export default function ListenClient({
                     className="text-white/75 hover:text-white"
                   >
                     {playback.muted || playback.volume === 0 ? (
-                      <VolumeX className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                      <VolumeX className="h-3.5 w-3.5 text-[#d9f45f]" />
                     ) : (
-                      <Volume2 className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                      <Volume2 className="h-3.5 w-3.5 text-[#d9f45f]" />
                     )}
                   </button>
                   <input
@@ -346,7 +378,7 @@ export default function ListenClient({
                     value={playback.muted ? 0 : playback.volume}
                     onChange={(e) => setVolume(Number(e.target.value))}
                     aria-label="Volume"
-                    className="h-1 w-16 cursor-pointer accent-[#38bdf8]"
+                    className="h-1 w-16 cursor-pointer accent-[#d9f45f]"
                   />
                 </div>
 
@@ -362,12 +394,12 @@ export default function ListenClient({
                   >
                     {playbackMode === "video" ? (
                       <>
-                        <Music className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                        <Music className="h-3.5 w-3.5 text-[#d9f45f]" />
                         <span>Artwork</span>
                       </>
                     ) : (
                       <>
-                        <Film className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                        <Film className="h-3.5 w-3.5 text-[#d9f45f]" />
                         <span>Video</span>
                       </>
                     )}
@@ -383,7 +415,7 @@ export default function ListenClient({
                       : "apple-glass-pill text-white/60 hover:text-white"
                   }`}
                 >
-                  <Radio className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                  <Radio className="h-3.5 w-3.5 text-[#d9f45f]" />
                   <span>Radio: {autoRadio ? "On" : "Off"}</span>
                 </button>
 
@@ -392,7 +424,7 @@ export default function ListenClient({
                   onClick={minimizePlayer}
                   className="mw-interactive apple-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white/85 hover:text-white"
                 >
-                  <Minimize2 className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                  <Minimize2 className="h-3.5 w-3.5 text-[#d9f45f]" />
                   <span>Mini</span>
                 </button>
               </div>
@@ -406,7 +438,7 @@ export default function ListenClient({
           )}
 
           {/* Track Metadata & Actions Card */}
-          <div className="apple-glass flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-2xl p-4">
+          <div className="flex flex-col gap-3 px-1 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3.5 min-w-0">
               {track.thumbnail && (
                 <img
@@ -419,7 +451,7 @@ export default function ListenClient({
                 <h1 className="truncate text-base sm:text-xl font-bold text-[#f8fafc]">
                   {track.title}
                 </h1>
-                <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#7dd3fc]">
+                <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#d9f45f]">
                   {track.artists.map((artist, i) => (
                     <span
                       key={`${artist.name}-${i}`}
@@ -464,7 +496,7 @@ export default function ListenClient({
                 onClick={() => setLiked(toggleLikeTrack(track))}
                 className={`mw-interactive inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
                   liked
-                    ? "apple-glass-pill-active text-[#7dd3fc]"
+                    ? "apple-glass-pill-active text-[#d9f45f]"
                     : "apple-glass-pill text-white/85 hover:text-white"
                 }`}
               >
@@ -481,7 +513,7 @@ export default function ListenClient({
                   }}
                   className="mw-interactive apple-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-white/85 hover:text-white"
                 >
-                  <Plus className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                  <Plus className="h-3.5 w-3.5 text-[#d9f45f]" />
                   <span>{playlistNotice || "Add to Playlist"}</span>
                 </button>
 
@@ -548,11 +580,11 @@ export default function ListenClient({
                   className="mw-interactive apple-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-white/85 hover:text-white disabled:opacity-50"
                 >
                   {downloading ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7dd3fc]" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#d9f45f]" />
                   ) : downloaded ? (
                     <Check className="h-3.5 w-3.5 text-emerald-300" />
                   ) : (
-                    <Download className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                    <Download className="h-3.5 w-3.5 text-[#d9f45f]" />
                   )}
                   <span>{downloaded ? "Saved Offline" : "Save Offline"}</span>
                 </button>
@@ -566,7 +598,7 @@ export default function ListenClient({
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-emerald-300" />
                 ) : (
-                  <Share2 className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                  <Share2 className="h-3.5 w-3.5 text-[#d9f45f]" />
                 )}
                 <span>{copied ? "Copied" : "Share"}</span>
               </button>
@@ -601,7 +633,7 @@ export default function ListenClient({
                           : "text-white/60 hover:text-white"
                       }`}
                     >
-                      <Icon className="h-3 w-3 text-[#7dd3fc]" />
+                      <Icon className="h-3 w-3 text-[#d9f45f]" />
                       <span>{tab.label}</span>
                     </button>
                   );
@@ -655,7 +687,7 @@ export default function ListenClient({
                         <div className="min-w-0 flex-1">
                           <p
                             className={`truncate font-semibold ${
-                              isActive ? "text-[#7dd3fc]" : "text-[#f8fafc]"
+                              isActive ? "text-[#d9f45f]" : "text-[#f8fafc]"
                             }`}
                           >
                             {item.title}
@@ -690,7 +722,7 @@ export default function ListenClient({
                           onClick={() => seekTo(line.time)}
                           className={`block w-full rounded-xl px-2.5 py-1.5 text-left transition ${
                             isActive
-                              ? "bg-white/[0.1] text-base font-bold text-[#7dd3fc]"
+                              ? "bg-white/[0.1] text-base font-bold text-[#d9f45f]"
                               : "text-sm font-medium text-white/55 hover:bg-white/[0.05] hover:text-white/90"
                           }`}
                         >

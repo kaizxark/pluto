@@ -41,7 +41,7 @@ export default function NavigationProgress() {
 
   return (
     <div className="fixed left-0 right-0 top-0 z-[100] h-[3px] overflow-hidden bg-[#0d121d]">
-      <div className="animate-nav-bar h-full w-2/3 rounded-full bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent shadow-[0_0_12px_#38bdf8]" />
+      <div className="animate-nav-bar h-full w-2/3 rounded-full bg-gradient-to-r from-transparent via-[#d9f45f] to-transparent shadow-[0_0_12px_#d9f45f]" />
     </div>
   );
 }

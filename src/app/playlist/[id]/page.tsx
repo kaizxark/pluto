@@ -54,11 +54,11 @@ export default async function PlaylistPage({
           <div className="flex-1 min-w-0 space-y-4">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-[#f8fafc]">
               <span className="apple-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold">
-                <ListMusic className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                <ListMusic className="h-3.5 w-3.5 text-[#d9f45f]" />
                 Playlist
               </span>
               <span className="apple-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono">
-                <Music2 className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                <Music2 className="h-3.5 w-3.5 text-[#d9f45f]" />
                 {playlist.tracks.length}{" "}
                 {playlist.tracks.length === 1 ? "track" : "tracks"}
               </span>

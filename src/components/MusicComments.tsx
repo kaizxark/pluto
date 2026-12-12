@@ -58,11 +58,11 @@ export default function MusicComments({
     >
       <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
         <div className="flex items-center gap-2.5">
-          <MessageSquare className="h-4 w-4 text-[#7dd3fc]" />
+          <MessageSquare className="h-4 w-4 text-[#d9f45f]" />
           <h2 className="text-sm sm:text-base font-semibold text-[#f8fafc]">
             Listener Notes
           </h2>
-          <span className="apple-glass-pill rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#7dd3fc]">
+          <span className="apple-glass-pill rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#d9f45f]">
             {comments.length}
           </span>
         </div>
@@ -105,7 +105,7 @@ export default function MusicComments({
         <div className="space-y-3.5 pt-1">
           {comments.map((c) => (
             <div key={c.id} className="flex items-start gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.12] text-xs font-bold text-[#7dd3fc] ring-1 ring-white/15">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.12] text-xs font-bold text-[#d9f45f] ring-1 ring-white/15">
                 {c.author.charAt(0).toUpperCase()}
               </span>
               <div className="flex-1 min-w-0">
@@ -126,7 +126,7 @@ export default function MusicComments({
                     onClick={() => setComments(toggleTrackCommentLike(trackKey, c.id))}
                     className={`mw-interactive inline-flex items-center gap-1 rounded-full px-2 py-0.5 transition ${
                       c.liked
-                        ? "bg-[#38bdf8]/20 text-[#7dd3fc]"
+                        ? "bg-[#d9f45f]/20 text-[#d9f45f]"
                         : "hover:bg-white/[0.08] hover:text-white"
                     }`}
                   >

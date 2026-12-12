@@ -38,7 +38,7 @@ export default function LocalPlaylistView({ id }: { id: string }) {
   if (!playlist) {
     return (
       <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center space-y-4">
-        <ListMusic className="h-10 w-10 text-[#7dd3fc]" />
+        <ListMusic className="h-10 w-10 text-[#d9f45f]" />
         <h1 className="text-xl font-bold text-white">Playlist not found</h1>
         <Link href="/library" className="hero-cta">
           Go to Library
@@ -69,13 +69,13 @@ export default function LocalPlaylistView({ id }: { id: string }) {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <ListMusic className="h-14 w-14 text-[#7dd3fc]" />
+              <ListMusic className="h-14 w-14 text-[#d9f45f]" />
             )}
           </div>
 
           <div className="flex-1 min-w-0 space-y-4">
             <span className="apple-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white">
-              <ListMusic className="h-3.5 w-3.5 text-[#7dd3fc]" />
+              <ListMusic className="h-3.5 w-3.5 text-[#d9f45f]" />
               Your Playlist · {playlist.tracks.length}{" "}
               {playlist.tracks.length === 1 ? "track" : "tracks"}
             </span>
@@ -103,7 +103,7 @@ export default function LocalPlaylistView({ id }: { id: string }) {
                   }}
                   className="mw-interactive hero-dl"
                 >
-                  <Shuffle className="h-4 w-4 text-[#7dd3fc]" />
+                  <Shuffle className="h-4 w-4 text-[#d9f45f]" />
                   Shuffle
                 </button>
               </div>

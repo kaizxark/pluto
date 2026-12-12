@@ -54,170 +54,67 @@ export default function BottomPillNav() {
     pathname.startsWith("/signup");
   const isListenPage = pathname.startsWith("/listen/");
 
-  const activeIndex = isHome
-    ? 0
-    : isSearch
-      ? 1
-      : isLibrary
-        ? 2
-        : isProfile
-          ? 3
-          : -1;
-
   const items = [
-    {
-      href: "/",
-      label: "Home",
-      active: isHome,
-      renderIcon: (active: boolean) => (
-        <Home
-          className={`h-[17px] w-[17px] transition-colors duration-200 ${
-            active
-              ? "text-white drop-shadow-[0_1px_6px_rgba(255,255,255,0.35)]"
-              : "text-white/55 group-hover:text-white/85"
-          }`}
-          strokeWidth={active ? 2.25 : 1.85}
-        />
-      ),
-    },
-    {
-      href: "/search",
-      label: "Search",
-      active: isSearch,
-      renderIcon: (active: boolean) => (
-        <Search
-          className={`h-[17px] w-[17px] transition-colors duration-200 ${
-            active
-              ? "text-white drop-shadow-[0_1px_6px_rgba(255,255,255,0.35)]"
-              : "text-white/55 group-hover:text-white/85"
-          }`}
-          strokeWidth={active ? 2.35 : 1.85}
-        />
-      ),
-    },
-    {
-      href: "/library",
-      label: "Library",
-      active: isLibrary,
-      renderIcon: (active: boolean) => (
-        <Library
-          className={`h-[17px] w-[17px] transition-colors duration-200 ${
-            active
-              ? "text-white drop-shadow-[0_1px_6px_rgba(255,255,255,0.35)]"
-              : "text-white/55 group-hover:text-white/85"
-          }`}
-          strokeWidth={active ? 2.25 : 1.85}
-        />
-      ),
-    },
-    {
-      href: "/profile",
-      label: "Profile",
-      active: isProfile,
-      renderIcon: (active: boolean) => {
-        if (avatarUrl) {
-          return (
-            <span className="relative flex h-[18px] w-[18px] items-center justify-center">
-              <img
-                src={avatarUrl}
-                alt="Profile"
-                className={`h-[18px] w-[18px] rounded-full object-cover transition-all duration-200 ${
-                  active
-                    ? "ring-[1.5px] ring-white/80"
-                    : "ring-1 ring-white/25 group-hover:ring-white/50"
-                }`}
-              />
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full border border-[#0b0f18] bg-emerald-400"
-              />
-            </span>
-          );
-        }
-        if (user && userInitial) {
-          return (
-            <span
-              className={`relative flex h-[18px] w-[18px] items-center justify-center rounded-full text-[10px] font-bold transition-all duration-200 ${
-                active
-                  ? "bg-white text-[#05070c]"
-                  : "bg-white/15 text-white/80 ring-1 ring-white/20"
-              }`}
-            >
-              {userInitial}
-            </span>
-          );
-        }
-        return (
-          <User
-            className={`h-[17px] w-[17px] transition-colors duration-200 ${
-              active
-                ? "text-white drop-shadow-[0_1px_6px_rgba(255,255,255,0.35)]"
-                : "text-white/55 group-hover:text-white/85"
-            }`}
-            strokeWidth={active ? 2.25 : 1.85}
-          />
-        );
-      },
-    },
+    { href: "/", label: "Home", active: isHome, icon: Home },
+    { href: "/search", label: "Search", active: isSearch, icon: Search },
+    { href: "/library", label: "Library", active: isLibrary, icon: Library },
+    { href: "/profile", label: "Profile", active: isProfile, icon: User },
   ];
-
-  const handleItemClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    if (href === "/search" && isSearch) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      const searchInput = document.querySelector<HTMLInputElement>(
-        'main input[type="text"]'
-      );
-      searchInput?.focus();
-    }
-  };
 
   return (
     <div
-      className={`pointer-events-none fixed inset-x-0 bottom-[max(0.85rem,env(safe-area-inset-bottom))] sm:bottom-5 z-50 flex justify-center px-4 transition-opacity duration-300 ${
-        isListenPage ? "opacity-80 hover:opacity-100 focus-within:opacity-100" : "opacity-100"
+      className={`pointer-events-none fixed inset-x-0 bottom-[max(0.9rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-4 transition-opacity duration-300 sm:bottom-5 ${
+        isListenPage
+          ? "opacity-80 hover:opacity-100 focus-within:opacity-100"
+          : "opacity-100"
       }`}
     >
       <nav
         aria-label="Primary bottom navigation"
-        className="apple-glass-elevated pointer-events-auto relative grid w-full max-w-[390px] grid-cols-4 items-center rounded-full p-1.5"
+        className="pointer-events-auto grid w-full max-w-[340px] grid-cols-4 items-center gap-1 rounded-full bg-[#141417]/95 p-1.5 ring-1 ring-white/[0.08] shadow-[0_18px_40px_-16px_rgba(0,0,0,0.95)] backdrop-blur-xl"
       >
-        <span
-          aria-hidden="true"
-          style={{
-            transform:
-              activeIndex >= 0
-                ? `translate3d(${activeIndex * 100}%, 0, 0)`
-                : "translate3d(0, 0, 0) scale(0.95)",
-          }}
-          className={`apple-glass-pill-active pointer-events-none absolute bottom-1.5 left-1.5 top-1.5 w-[calc((100%-0.75rem)/4)] rounded-full transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            activeIndex >= 0 ? "opacity-100" : "opacity-0"
-          }`}
-        />
-
-        {items.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={(e) => handleItemClick(e, item.href)}
-            aria-current={item.active ? "page" : undefined}
-            className="group relative z-10 flex h-11 flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-full px-1 sm:px-2 text-[9px] sm:text-xs font-semibold tracking-tight whitespace-nowrap select-none transition-transform duration-150 active:scale-[0.95]"
-          >
-            {item.renderIcon(item.active)}
-            <span
-              className={`transition-colors duration-200 ${
+        {items.map((item) => {
+          const Icon = item.icon;
+          const isProfileItem = item.href === "/profile";
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-label={item.label}
+              aria-current={item.active ? "page" : undefined}
+              className={`group flex h-11 items-center justify-center rounded-full transition-transform duration-150 active:scale-[0.94] ${
                 item.active
-                  ? "text-white"
-                  : "text-white/55 group-hover:text-white/85"
+                  ? "bg-[#d9f45f] text-[#0b0b0c]"
+                  : "text-white/55 hover:text-white"
               }`}
             >
-              {item.label}
-            </span>
-          </Link>
-        ))}
+              {isProfileItem && (avatarUrl || userInitial) ? (
+                <span
+                  className={`flex h-[21px] w-[21px] items-center justify-center overflow-hidden rounded-full text-[11px] font-bold ${
+                    item.active
+                      ? "bg-[#0b0b0c] text-[#d9f45f]"
+                      : "bg-white/15 text-white/85"
+                  }`}
+                >
+                  {avatarUrl ? (
+                    <img
+                      src={avatarUrl}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    userInitial
+                  )}
+                </span>
+              ) : (
+                <Icon
+                  className="h-[19px] w-[19px]"
+                  strokeWidth={item.active ? 2.4 : 1.9}
+                />
+              )}
+            </Link>
+          );
+        })}
       </nav>
     </div>
   );

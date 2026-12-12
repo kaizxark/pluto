@@ -131,12 +131,12 @@ export default function ProfileClient() {
         ) : (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#38bdf8]/12 blur-3xl"
+            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#d9f45f]/12 blur-3xl"
           />
         )}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070c]/90 via-[#05070c]/55 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080a]/90 via-[#08080a]/55 to-transparent"
         />
 
         <div className="relative z-10 flex flex-col justify-between gap-5 p-5 sm:p-7 md:flex-row md:items-end">
@@ -221,7 +221,7 @@ export default function ProfileClient() {
           href="/search"
           className="hidden sm:inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-white/75 hover:text-white transition"
         >
-          <Compass className="h-3.5 w-3.5 text-[#7dd3fc]" />
+          <Compass className="h-3.5 w-3.5 text-[#d9f45f]" />
           Discover music
         </Link>
       </div>
@@ -248,13 +248,13 @@ export default function ProfileClient() {
                 )}
                 <div className="min-w-0 flex-1 space-y-2">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/60">
-                    <Clock className="h-3 w-3 text-[#7dd3fc]" />
+                    <Clock className="h-3 w-3 text-[#d9f45f]" />
                     Played {formatRelativeTime(latest.updatedAt)}
                   </span>
                   <h2 className="truncate text-lg font-bold text-[#f8fafc]">
                     {latest.track.title}
                   </h2>
-                  <p className="truncate text-xs text-[#7dd3fc]">
+                  <p className="truncate text-xs text-[#d9f45f]">
                     {latest.track.artists.map((a) => a.name).join(", ")}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -275,7 +275,7 @@ export default function ProfileClient() {
                       href="/library"
                       className="mw-interactive apple-glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-white"
                     >
-                      <Heart className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                      <Heart className="h-3.5 w-3.5 text-[#d9f45f]" />
                       Open Library
                     </Link>
                   </div>
@@ -302,7 +302,7 @@ export default function ProfileClient() {
               href="/library"
               className="apple-glass flex items-center gap-3.5 rounded-2xl p-4 transition hover:border-white/25"
             >
-              <div className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-[#7dd3fc]">
+              <div className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-[#d9f45f]">
                 <Heart className="h-5 w-5" />
               </div>
               <div>
@@ -314,7 +314,7 @@ export default function ProfileClient() {
               href="/library"
               className="apple-glass flex items-center gap-3.5 rounded-2xl p-4 transition hover:border-white/25"
             >
-              <div className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-[#7dd3fc]">
+              <div className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-[#d9f45f]">
                 <ListMusic className="h-5 w-5" />
               </div>
               <div>
@@ -327,7 +327,7 @@ export default function ProfileClient() {
               onClick={() => setActiveTab("preferences")}
               className="apple-glass flex items-center gap-3.5 rounded-2xl p-4 text-left transition hover:border-white/25"
             >
-              <div className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-[#7dd3fc]">
+              <div className="apple-glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-[#d9f45f]">
                 <SlidersHorizontal className="h-5 w-5" />
               </div>
               <div>
@@ -500,7 +500,7 @@ export default function ProfileClient() {
               onChange={(e) =>
                 setPrefs((p) => ({ ...p, autoplayRadio: e.target.checked }))
               }
-              className="h-4 w-4 accent-[#38bdf8]"
+              className="h-4 w-4 accent-[#d9f45f]"
             />
           </label>
 

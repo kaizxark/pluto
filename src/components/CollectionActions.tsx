@@ -82,7 +82,7 @@ export default function CollectionActions({
             onClick={handleShufflePlay}
             className="mw-interactive hero-dl"
           >
-            <Shuffle className="h-4 w-4 text-[#7dd3fc]" />
+            <Shuffle className="h-4 w-4 text-[#d9f45f]" />
             Shuffle
           </button>
         </>
@@ -98,9 +98,9 @@ export default function CollectionActions({
         }`}
       >
         {saved ? (
-          <Check className="h-4 w-4 text-[#7dd3fc]" />
+          <Check className="h-4 w-4 text-[#d9f45f]" />
         ) : (
-          <Bookmark className="h-4 w-4 text-[#7dd3fc]" />
+          <Bookmark className="h-4 w-4 text-[#d9f45f]" />
         )}
         <span>
           {saved

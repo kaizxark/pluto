@@ -68,7 +68,7 @@ export default async function ArtistPage({
 
           <div className="relative z-10 w-full px-4 py-8 sm:px-6 sm:py-10 lg:px-10 xl:px-14 space-y-4">
             <div className="apple-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/90">
-              <Radio className="h-3.5 w-3.5 text-[#7dd3fc]" />
+              <Radio className="h-3.5 w-3.5 text-[#d9f45f]" />
               Artist
               {artist.subscribers && (
                 <>

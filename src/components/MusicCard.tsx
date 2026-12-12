@@ -66,13 +66,13 @@ export default function MusicCard({
   };
 
   const renderBadgeIcon = () => {
-    if (item.kind === "album") return <Disc3 className="h-3 w-3 text-[#7dd3fc]" />;
+    if (item.kind === "album") return <Disc3 className="h-3 w-3 text-[#d9f45f]" />;
     if (item.kind === "playlist")
-      return <ListMusic className="h-3 w-3 text-[#7dd3fc]" />;
+      return <ListMusic className="h-3 w-3 text-[#d9f45f]" />;
     if (item.kind === "video" || item.isVideo)
-      return <Film className="h-3 w-3 text-[#7dd3fc]" />;
-    if (item.kind === "artist") return <User className="h-3 w-3 text-[#7dd3fc]" />;
-    return <Music2 className="h-3 w-3 text-[#7dd3fc]" />;
+      return <Film className="h-3 w-3 text-[#d9f45f]" />;
+    if (item.kind === "artist") return <User className="h-3 w-3 text-[#d9f45f]" />;
+    return <Music2 className="h-3 w-3 text-[#d9f45f]" />;
   };
 
   return (
@@ -99,15 +99,15 @@ export default function MusicCard({
         {rank !== undefined && (
           <span
             aria-hidden="true"
-            className="rank-numeral pointer-events-none absolute -left-5 sm:-left-6 bottom-0 z-20 select-none"
+            className="rank-numeral pointer-events-none absolute -left-5 sm:-left-6 bottom-0 z-20 select-none text-white"
           >
             {rank}
           </span>
         )}
 
         <div
-          className={`relative aspect-square w-full overflow-hidden border border-white/[0.12] bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-[border-color,box-shadow] duration-300 ease-out group-hover:border-white/30 group-hover:shadow-[0_18px_38px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.28)] ${
-            isArtist ? "rounded-full" : "rounded-2xl"
+          className={`relative aspect-square w-full overflow-hidden bg-[#1b1b1f] ring-1 ring-white/[0.06] transition-[box-shadow] duration-300 ease-out group-hover:shadow-[0_18px_38px_-16px_rgba(0,0,0,0.9)] ${
+            isArtist ? "rounded-full" : "rounded-[20px]"
           }`}
         >
           {item.image ? (
@@ -124,7 +124,7 @@ export default function MusicCard({
             </div>
           )}
 
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05070c]/80 via-transparent to-transparent opacity-65" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08080a]/80 via-transparent to-transparent opacity-65" />
 
           <div
             className={`absolute inset-0 flex items-center justify-center bg-black/35 transition-opacity duration-300 ${
@@ -138,17 +138,17 @@ export default function MusicCard({
                 type="button"
                 onClick={handleQuickPlay}
                 aria-label={`Play ${item.title}`}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/95 text-[#05070c] shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-transform duration-300 hover:scale-110"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d9f45f] text-[#0b0b0c] shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:scale-110"
               >
                 {isCurrentPlaying ? (
                   <span className="flex h-4 items-end gap-0.5">
-                    <span className="pluto-eq-bar h-3 w-0.5 rounded-full bg-[#05070c]" />
+                    <span className="pluto-eq-bar h-3 w-0.5 rounded-full bg-[#08080a]" />
                     <span
-                      className="pluto-eq-bar h-4 w-0.5 rounded-full bg-[#05070c]"
+                      className="pluto-eq-bar h-4 w-0.5 rounded-full bg-[#08080a]"
                       style={{ animationDelay: "180ms" }}
                     />
                     <span
-                      className="pluto-eq-bar h-2.5 w-0.5 rounded-full bg-[#05070c]"
+                      className="pluto-eq-bar h-2.5 w-0.5 rounded-full bg-[#08080a]"
                       style={{ animationDelay: "340ms" }}
                     />
                   </span>
@@ -157,7 +157,7 @@ export default function MusicCard({
                 )}
               </button>
             ) : (
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/90 text-[#05070c] shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-transform duration-300 group-hover:scale-110">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#d9f45f] text-[#0b0b0c] shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover:scale-110">
                 <Play className="h-5 w-5 fill-current ml-0.5" />
               </div>
             )}

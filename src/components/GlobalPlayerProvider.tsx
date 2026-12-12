@@ -1094,7 +1094,7 @@ function PersistentPlayerOverlay({
                 {track.title}
               </p>
               <p className="mt-0.5 truncate text-[11px] text-white/60">
-                <span className="text-[#7dd3fc]">{artistNames}</span>
+                <span className="text-[#d9f45f]">{artistNames}</span>
               </p>
             </button>
 
@@ -1108,7 +1108,7 @@ function PersistentPlayerOverlay({
                 }}
                 aria-label={liked ? "Unlike song" : "Like song"}
                 className={`mw-interactive hidden sm:flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-white/[0.12] ${
-                  liked ? "text-[#38bdf8]" : "text-white/65 hover:text-white"
+                  liked ? "text-[#d9f45f]" : "text-white/65 hover:text-white"
                 }`}
               >
                 <Heart className={`h-3.5 w-3.5 ${liked ? "fill-current" : ""}`} />
@@ -1133,7 +1133,7 @@ function PersistentPlayerOverlay({
                   controllerRef.current?.togglePlay();
                 }}
                 aria-label={playback.playing ? "Pause" : "Play"}
-                className="mw-interactive flex h-9 w-9 items-center justify-center rounded-full text-white/95 transition hover:bg-white/[0.14]"
+                className="mw-interactive flex h-9 w-9 items-center justify-center rounded-full bg-[#d9f45f] text-[#0b0b0c] transition hover:brightness-105"
               >
                 {playback.playing ? (
                   <Pause className="h-4 w-4 fill-current" />
@@ -1184,7 +1184,7 @@ function PersistentPlayerOverlay({
         {isMini && (
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] bg-white/10">
             <div
-              className="h-full bg-[#38bdf8] transition-[width] duration-300"
+              className="h-full bg-[#d9f45f] transition-[width] duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>

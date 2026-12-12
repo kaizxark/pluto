@@ -226,7 +226,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
               {isSignup ? "Already have an account? " : "New to Pluto? "}
               <Link
                 href={isSignup ? "/login" : "/signup"}
-                className="font-semibold text-[#7dd3fc] hover:underline underline-offset-4"
+                className="font-semibold text-[#d9f45f] hover:underline underline-offset-4"
               >
                 {isSignup ? "Sign in" : "Create one"}
               </Link>

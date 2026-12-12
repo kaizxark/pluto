@@ -74,7 +74,7 @@ export default function PersonalizedForYou() {
       <section className="apple-glass rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="apple-glass-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#7dd3fc]">
+            <div className="apple-glass-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[#d9f45f]">
               <Sparkles className="h-4 w-4" />
             </div>
             <div>
@@ -90,7 +90,7 @@ export default function PersonalizedForYou() {
             href="/profile"
             className="mw-interactive apple-glass-pill inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white transition hover:bg-white/[0.14]"
           >
-            <SlidersHorizontal className="h-3.5 w-3.5 text-[#7dd3fc]" />
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#d9f45f]" />
             Choose genres
           </Link>
         </div>
@@ -106,7 +106,7 @@ export default function PersonalizedForYou() {
     <section className="space-y-3.5">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38bdf8]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#d9f45f]">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Personalised for {displayName}</span>
           </div>
@@ -116,7 +116,7 @@ export default function PersonalizedForYou() {
         </div>
         <Link
           href="/profile"
-          className="text-xs font-semibold text-[#94a3b8] hover:text-[#38bdf8] transition"
+          className="text-xs font-semibold text-[#94a3b8] hover:text-[#d9f45f] transition"
         >
           Tune genres
         </Link>

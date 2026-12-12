@@ -148,7 +148,7 @@ export default function LibraryClient({
     <section className="mw-page-enter mx-auto w-full max-w-6xl space-y-7 px-4 py-8 pb-32 sm:px-6 sm:py-10 lg:px-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#7dd3fc]">
+          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#d9f45f]">
             <Library className="h-4 w-4" />
             Your collection
           </div>
@@ -197,7 +197,7 @@ export default function LibraryClient({
                   : "text-white/60 hover:text-white"
               }`}
             >
-              <Icon className="h-3.5 w-3.5 text-[#7dd3fc]" />
+              <Icon className="h-3.5 w-3.5 text-[#d9f45f]" />
               <span>{tab.label}</span>
             </button>
           );
@@ -282,11 +282,11 @@ export default function LibraryClient({
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <ListMusic className="h-6 w-6 text-[#7dd3fc]" />
+                          <ListMusic className="h-6 w-6 text-[#d9f45f]" />
                         )}
                       </div>
                       <div className="min-w-0">
-                        <h3 className="truncate text-sm font-bold text-white group-hover:text-[#7dd3fc]">
+                        <h3 className="truncate text-sm font-bold text-white group-hover:text-[#d9f45f]">
                           {pl.name}
                         </h3>
                         <p className="mt-0.5 font-mono text-xs text-white/55">
@@ -308,7 +308,7 @@ export default function LibraryClient({
                           }
                           className="mw-interactive apple-glass-pill inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-white hover:bg-white/[0.14]"
                         >
-                          <Play className="h-3.5 w-3.5 fill-current text-[#7dd3fc]" />
+                          <Play className="h-3.5 w-3.5 fill-current text-[#d9f45f]" />
                           Play Mix
                         </button>
                       )}
@@ -390,7 +390,7 @@ export default function LibraryClient({
         <div className="space-y-4">
           {offlineTracks.length > 0 && (
             <div className="apple-glass-pill inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs text-white/70">
-              <Music2 className="h-3.5 w-3.5 text-[#7dd3fc]" />
+              <Music2 className="h-3.5 w-3.5 text-[#d9f45f]" />
               {offlineTracks.length}{" "}
               {offlineTracks.length === 1 ? "track" : "tracks"} ·{" "}
               {formatBytes(totalOfflineBytes)} stored locally
@@ -446,7 +446,7 @@ export default function LibraryClient({
                         <p className="truncate text-sm font-semibold text-white">
                           {item.title}
                         </p>
-                        <p className="truncate text-xs text-[#7dd3fc]">
+                        <p className="truncate text-xs text-[#d9f45f]">
                           {item.artist}
                         </p>
                         <p className="font-mono text-[10px] text-white/45">
@@ -473,7 +473,7 @@ export default function LibraryClient({
                         {isBusy ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
                         ) : (
-                          <ArrowDownToLine className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                          <ArrowDownToLine className="h-3.5 w-3.5 text-[#d9f45f]" />
                         )}
                         Save File
                       </button>

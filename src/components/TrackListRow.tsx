@@ -106,10 +106,8 @@ export default function TrackListRow({
 
   return (
     <div
-      className={`group relative flex items-center gap-3 rounded-2xl border px-3 py-2.5 transition ${
-        isActive
-          ? "apple-glass-pill-active border-white/25"
-          : "border-white/[0.08] bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.07]"
+      className={`group relative flex items-center gap-3 rounded-[18px] px-2 py-2 transition ${
+        isActive ? "bg-white/[0.07]" : "hover:bg-white/[0.04]"
       }`}
     >
       {/* Index / Play button */}
@@ -119,31 +117,24 @@ export default function TrackListRow({
           playTrack(track, queueContext, { expand: false, navigate: false })
         }
         aria-label={`Play ${track.title}`}
-        className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-mono font-semibold text-white/55 transition group-hover:text-white"
+        className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition ${
+          isPlaying ? "bg-[#d9f45f] text-[#0b0b0c]" : "bg-[#1f1f23] text-white/85 group-hover:bg-[#2a2a30]"
+        }`}
       >
         {isPlaying ? (
           <span className="flex h-4 items-end gap-0.5">
-            <span className="pluto-eq-bar h-3 w-0.5 rounded-full bg-[#38bdf8]" />
+            <span className="pluto-eq-bar h-3 w-0.5 rounded-full bg-[#0b0b0c]" />
             <span
-              className="pluto-eq-bar h-4 w-0.5 rounded-full bg-[#38bdf8]"
+              className="pluto-eq-bar h-4 w-0.5 rounded-full bg-[#0b0b0c]"
               style={{ animationDelay: "180ms" }}
             />
             <span
-              className="pluto-eq-bar h-2 w-0.5 rounded-full bg-[#38bdf8]"
+              className="pluto-eq-bar h-2 w-0.5 rounded-full bg-[#0b0b0c]"
               style={{ animationDelay: "320ms" }}
             />
           </span>
         ) : (
-          <>
-            <span className={index !== undefined ? "group-hover:hidden" : "hidden"}>
-              {index !== undefined ? index + 1 : ""}
-            </span>
-            <Play
-              className={`h-4 w-4 fill-current text-[#38bdf8] ${
-                index !== undefined ? "hidden group-hover:block" : "block"
-              }`}
-            />
-          </>
+          <Play className="h-4 w-4 fill-current translate-x-[1px]" />
         )}
       </button>
 
@@ -153,7 +144,7 @@ export default function TrackListRow({
           onClick={() =>
             playTrack(track, queueContext, { expand: false, navigate: false })
           }
-          className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white/[0.05]"
+          className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[14px] bg-[#1f1f23]"
         >
           {track.thumbnail && (
             <img
@@ -174,8 +165,8 @@ export default function TrackListRow({
             onClick={() =>
               playTrack(track, queueContext, { expand: true, navigate: false })
             }
-            className={`truncate text-xs sm:text-sm font-semibold hover:underline underline-offset-2 ${
-              isActive ? "text-[#7dd3fc]" : "text-[#f8fafc]"
+            className={`truncate text-[13px] sm:text-sm font-semibold hover:underline underline-offset-2 ${
+              isActive ? "text-[#d9f45f]" : "text-white"
             }`}
           >
             {track.title}
@@ -186,7 +177,7 @@ export default function TrackListRow({
             </span>
           )}
           {track.source === "audius" && (
-            <span className="hidden sm:inline-block shrink-0 rounded-full border border-[#38bdf8]/30 bg-[#38bdf8]/15 px-2 py-0.5 text-[10px] font-semibold text-[#7dd3fc]">
+            <span className="hidden sm:inline-block shrink-0 rounded-full border border-[#d9f45f]/30 bg-[#d9f45f]/15 px-2 py-0.5 text-[10px] font-semibold text-[#d9f45f]">
               Free Audio
             </span>
           )}
@@ -239,7 +230,7 @@ export default function TrackListRow({
           onClick={() => setLiked(toggleLikeTrack(track))}
           aria-label={liked ? "Unlike song" : "Like song"}
           className={`mw-interactive flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-white/[0.1] ${
-            liked ? "text-[#38bdf8]" : "text-white/50 hover:text-white"
+            liked ? "text-[#d9f45f]" : "text-white/50 hover:text-white"
           }`}
         >
           <Heart className={`h-3.5 w-3.5 ${liked ? "fill-current" : ""}`} />
@@ -340,7 +331,7 @@ export default function TrackListRow({
             }`}
           >
             {downloading ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7dd3fc]" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#d9f45f]" />
             ) : downloaded ? (
               <Check className="h-3.5 w-3.5" />
             ) : (
@@ -353,7 +344,7 @@ export default function TrackListRow({
       </div>
 
       {addedNotice && (
-        <span className="apple-glass-pill pointer-events-none absolute right-3 -top-3 rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-[#7dd3fc]">
+        <span className="apple-glass-pill pointer-events-none absolute right-3 -top-3 rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-[#d9f45f]">
           {addedNotice}
         </span>
       )}

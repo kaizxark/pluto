@@ -29,7 +29,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#05070c",
+  themeColor: "#08080a",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -68,9 +68,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${urbanist.variable} ${fraunces.variable} ${geistMono.variable} dark h-full antialiased`}
-      style={{ colorScheme: "dark", backgroundColor: "#05070c" }}
+      style={{ colorScheme: "dark", backgroundColor: "#08080a" }}
     >
-      <body className="min-h-full flex flex-col bg-[#05070c] text-[#f8fafc] selection:bg-white/25 selection:text-[#f8fafc]">
+      <body className="min-h-full flex flex-col bg-[#08080a] text-[#f8fafc] selection:bg-white/25 selection:text-[#f8fafc]">
         <AuthProvider>
           <GlobalPlayerProvider>
             <FocusModalityGuard />
@@ -85,7 +85,7 @@ export default function RootLayout({
                   <PlutoLogo className="h-6 w-6 shrink-0" />
                   <span className="font-serif-brand text-base font-semibold tracking-tight">
                     <span className="text-[#f8fafc]">Plu</span>
-                    <span className="italic text-[#38bdf8]">to</span>
+                    <span className="italic text-[#d9f45f]">to</span>
                   </span>
                 </div>
                 <p className="text-white/55">

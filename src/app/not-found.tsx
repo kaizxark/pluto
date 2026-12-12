@@ -4,7 +4,7 @@ import { Disc3 } from "lucide-react";
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center space-y-5">
-      <div className="apple-glass-pill flex h-16 w-16 items-center justify-center rounded-2xl text-[#7dd3fc]">
+      <div className="apple-glass-pill flex h-16 w-16 items-center justify-center rounded-2xl text-[#d9f45f]">
         <Disc3 className="h-8 w-8" />
       </div>
       <div className="space-y-2">

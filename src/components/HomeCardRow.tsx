@@ -60,7 +60,7 @@ export default function HomeCardRow({
     <section className="home-card-row space-y-3 sm:space-y-4">
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <h2 className="text-base font-semibold tracking-tight text-[#f8fafc] sm:text-xl md:text-2xl">
+          <h2 className="text-[19px] font-bold tracking-tight text-white sm:text-[21px]">
             {title}
           </h2>
           {subtitle && (

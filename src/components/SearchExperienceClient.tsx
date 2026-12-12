@@ -306,7 +306,7 @@ export default function SearchExperienceClient({
             className="apple-glass-input h-12 w-full rounded-full pl-11 pr-28 text-sm font-medium text-[#f8fafc] placeholder-white/40"
           />
           {loading ? (
-            <Loader2 className="absolute right-[88px] z-10 h-4 w-4 animate-spin text-[#7dd3fc]" />
+            <Loader2 className="absolute right-[88px] z-10 h-4 w-4 animate-spin text-[#d9f45f]" />
           ) : inputValue ? (
             <button
               type="button"
@@ -360,9 +360,9 @@ export default function SearchExperienceClient({
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           {activeGenre ? (
-            <Sparkles className="h-5 w-5 text-[#7dd3fc]" />
+            <Sparkles className="h-5 w-5 text-[#d9f45f]" />
           ) : (
-            <Search className="h-5 w-5 text-[#7dd3fc]" />
+            <Search className="h-5 w-5 text-[#d9f45f]" />
           )}
           <h1 className="text-lg sm:text-xl font-semibold tracking-tight text-[#f8fafc]">
             {activeGenre
@@ -426,7 +426,7 @@ export default function SearchExperienceClient({
                 />
               )}
               <div className="min-w-0 space-y-1">
-                <span className="apple-glass-pill inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#7dd3fc]">
+                <span className="apple-glass-pill inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d9f45f]">
                   Top Result · {topResult.badge || topResult.kind}
                 </span>
                 <h2 className="truncate text-lg sm:text-2xl font-bold text-[#f8fafc] group-hover:text-white">
@@ -503,7 +503,7 @@ export default function SearchExperienceClient({
                 role="status"
                 className="inline-flex items-center gap-2 text-xs text-white/55"
               >
-                <Loader2 className="h-4 w-4 animate-spin text-[#7dd3fc]" />
+                <Loader2 className="h-4 w-4 animate-spin text-[#d9f45f]" />
                 Loading more music
               </span>
             ) : hasMore ? (

@@ -572,7 +572,7 @@ export default function PlutoMediaEngine({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#05070c] ${
+      className={`relative overflow-hidden bg-[#08080a] ${
         mini
           ? "h-full w-[78px] sm:w-[92px] shrink-0 cursor-pointer select-none"
           : "h-full w-full rounded-2xl border border-white/[0.14] shadow-2xl"
@@ -639,7 +639,7 @@ export default function PlutoMediaEngine({
               className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-35 blur-2xl"
             />
           )}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070c]/90 via-[#05070c]/45 to-[#05070c]/55" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080a]/90 via-[#08080a]/45 to-[#08080a]/55" />
 
           {mini ? (
             <div className="relative z-10 h-full w-full overflow-hidden">
@@ -651,18 +651,18 @@ export default function PlutoMediaEngine({
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-white/[0.06]">
-                  <Music className="h-5 w-5 text-[#7dd3fc]" />
+                  <Music className="h-5 w-5 text-[#d9f45f]" />
                 </div>
               )}
               {playing && (
                 <div className="absolute bottom-1.5 right-1.5 flex h-4 items-end gap-0.5 rounded-md bg-black/65 px-1 py-0.5 backdrop-blur-md">
-                  <span className="pluto-eq-bar h-2.5 w-0.5 rounded-full bg-[#38bdf8]" />
+                  <span className="pluto-eq-bar h-2.5 w-0.5 rounded-full bg-[#d9f45f]" />
                   <span
-                    className="pluto-eq-bar h-3 w-0.5 rounded-full bg-[#38bdf8]"
+                    className="pluto-eq-bar h-3 w-0.5 rounded-full bg-[#d9f45f]"
                     style={{ animationDelay: "180ms" }}
                   />
                   <span
-                    className="pluto-eq-bar h-2 w-0.5 rounded-full bg-[#38bdf8]"
+                    className="pluto-eq-bar h-2 w-0.5 rounded-full bg-[#d9f45f]"
                     style={{ animationDelay: "360ms" }}
                   />
                 </div>
@@ -670,7 +670,7 @@ export default function PlutoMediaEngine({
             </div>
           ) : (
             <div className="relative z-10 flex flex-col items-center justify-center gap-4 px-6 py-10 text-center">
-              <div className="relative h-44 w-44 sm:h-56 sm:w-56 md:h-64 md:w-64 overflow-hidden rounded-3xl border border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+              <div className="relative h-44 w-44 sm:h-56 sm:w-56 md:h-64 md:w-64 overflow-hidden rounded-full border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
                 {track.thumbnail ? (
                   <img
                     src={track.thumbnail}
@@ -681,7 +681,7 @@ export default function PlutoMediaEngine({
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-white/[0.06]">
-                    <Disc3 className="h-16 w-16 text-[#7dd3fc]" />
+                    <Disc3 className="h-16 w-16 text-[#d9f45f]" />
                   </div>
                 )}
               </div>
@@ -690,7 +690,7 @@ export default function PlutoMediaEngine({
                 <p className="truncate text-base sm:text-xl font-bold tracking-tight text-[#f8fafc]">
                   {track.title}
                 </p>
-                <p className="truncate text-xs sm:text-sm font-medium text-[#7dd3fc]">
+                <p className="truncate text-xs sm:text-sm font-medium text-[#d9f45f]">
                   {artistNames}
                 </p>
               </div>
@@ -749,7 +749,7 @@ export default function PlutoMediaEngine({
                     : "text-white/60 hover:text-white"
                 }`}
               >
-                <Music className="h-3 w-3 text-[#7dd3fc]" />
+                <Music className="h-3 w-3 text-[#d9f45f]" />
                 Song
               </button>
               <button
@@ -764,7 +764,7 @@ export default function PlutoMediaEngine({
                     : "text-white/60 hover:text-white"
                 }`}
               >
-                <Film className="h-3 w-3 text-[#7dd3fc]" />
+                <Film className="h-3 w-3 text-[#d9f45f]" />
                 Video
               </button>
             </div>
@@ -791,7 +791,7 @@ export default function PlutoMediaEngine({
       {isSwitching && (
         <div className="mw-player-feedback pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/60">
           <div className="apple-glass-pill flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#f8fafc]">
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7dd3fc]" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#d9f45f]" />
             {!mini && <span>Loading track...</span>}
           </div>
         </div>
@@ -800,7 +800,7 @@ export default function PlutoMediaEngine({
       {buffering && !error && !isSwitching && !needsTap && (
         <div className="mw-player-feedback pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/35 backdrop-blur-[2px]">
           <div className="apple-glass-pill flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#f8fafc] shadow-xl">
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#7dd3fc]" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#d9f45f]" />
             {!mini && <span>Streaming...</span>}
           </div>
         </div>
@@ -835,7 +835,7 @@ export default function PlutoMediaEngine({
                 setBuffering(true);
                 setReloadNonce((n) => n + 1);
               }}
-              className="mw-interactive inline-flex items-center gap-1.5 rounded-full bg-[#38bdf8] px-3 py-1.5 text-[11px] font-bold text-[#050811] transition hover:opacity-90"
+              className="mw-interactive inline-flex items-center gap-1.5 rounded-full bg-[#d9f45f] px-3 py-1.5 text-[11px] font-bold text-[#08080a] transition hover:opacity-90"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Retry</span>
