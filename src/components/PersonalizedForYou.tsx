@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SlidersHorizontal, Sparkles } from "lucide-react";
-import MusicCard from "@/components/MusicCard";
+import MusicListRow from "@/components/MusicListRow";
 import type { MusicCardItem, MusicTrack } from "@/lib/music-types";
 import {
   getPlutoPreferences,
@@ -123,23 +123,18 @@ export default function PersonalizedForYou() {
       </div>
 
       {loading && items.length === 0 ? (
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
+        <div className="flex flex-col">
+          {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className="aspect-square animate-pulse rounded-2xl bg-white/[0.05] border border-white/10"
+              className="my-1.5 h-[52px] animate-pulse rounded-[16px] bg-white/[0.04]"
             />
           ))}
         </div>
       ) : (
-        <div className="no-scrollbar -mx-4 -mt-2 flex gap-3.5 overflow-x-auto px-4 pt-2 pb-2 sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 xl:-mx-14 xl:px-14">
+        <div className="flex flex-col">
           {items.map((item) => (
-            <div
-              key={item.id}
-              className="w-[144px] sm:w-[170px] shrink-0"
-            >
-              <MusicCard item={item} queueContext={queueTracks} />
-            </div>
+            <MusicListRow key={item.id} item={item} queueContext={queueTracks} />
           ))}
         </div>
       )}

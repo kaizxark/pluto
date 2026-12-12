@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Loader2, Play, Search, Sparkles, X } from "lucide-react";
-import MusicCard from "@/components/MusicCard";
+import MusicListRow from "@/components/MusicListRow";
 import type {
   MusicCardItem,
   MusicTrack,
@@ -464,12 +464,9 @@ export default function SearchExperienceClient({
       )}
 
       {loading ? (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 animate-pulse">
-          {Array.from({ length: 14 }).map((_, i) => (
-            <div key={i} className="space-y-2">
-              <div className="aspect-square w-full rounded-2xl bg-white/[0.06]" />
-              <div className="h-3.5 w-3/4 rounded bg-white/[0.06]" />
-            </div>
+        <div className="flex animate-pulse flex-col">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div key={i} className="my-1.5 h-[52px] rounded-[16px] bg-white/[0.04]" />
           ))}
         </div>
       ) : hasError ? (
@@ -486,10 +483,10 @@ export default function SearchExperienceClient({
         <>
           <div
             key={`${activeFilter}:${activeGenre}:${activeQuery}`}
-            className="mw-reveal-grid grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7"
+            className="flex flex-col"
           >
             {results.map((item) => (
-              <MusicCard
+              <MusicListRow
                 key={`${item.kind}-${item.id}`}
                 item={item}
                 queueContext={queueTracks}
