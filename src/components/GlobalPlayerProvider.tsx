@@ -656,7 +656,7 @@ function PersistentPlayerOverlay({
       box.style.height = `${Math.round(rect.height)}px`;
       box.style.visibility = "visible";
       box.style.transform = "";
-      scrollBaseRef.current = window.scrollY;
+      scrollBaseRef.current = rect.top;
       scrollOffsetRef.current = 0;
     },
     []
@@ -667,17 +667,21 @@ function PersistentPlayerOverlay({
   const applyScrollOffset = useCallback(() => {
     const box = boxRef.current;
     if (!box || draggingRef.current) return;
-    const delta = Math.round(window.scrollY - scrollBaseRef.current);
+    const slot = document.getElementById("pluto-player-slot");
+    if (!slot) return;
+    const delta = Math.round(
+      slot.getBoundingClientRect().top - scrollBaseRef.current
+    );
     if (delta === scrollOffsetRef.current) return;
     scrollOffsetRef.current = delta;
-    box.style.transform = delta === 0 ? "" : `translate3d(0, ${-delta}px, 0)`;
+    box.style.transform = delta === 0 ? "" : `translate3d(0, ${delta}px, 0)`;
   }, []);
 
   const restoreScrollTransform = useCallback(() => {
     const box = boxRef.current;
     if (!box) return;
     const delta = scrollOffsetRef.current;
-    box.style.transform = delta === 0 ? "" : `translate3d(0, ${-delta}px, 0)`;
+    box.style.transform = delta === 0 ? "" : `translate3d(0, ${delta}px, 0)`;
   }, []);
 
   useLayoutEffect(() => {
@@ -758,8 +762,18 @@ function PersistentPlayerOverlay({
     window.addEventListener("resize", syncExpanded);
     window.visualViewport?.addEventListener("resize", syncExpanded);
 
+    // Also watch the slot each frame so the player never lags behind a fast
+    // flick, even when scroll events are coalesced or missed.
+    let frame = 0;
+    const follow = () => {
+      applyScrollOffset();
+      frame = window.requestAnimationFrame(follow);
+    };
+    frame = window.requestAnimationFrame(follow);
+
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (frame) window.cancelAnimationFrame(frame);
       ro?.disconnect();
       mo?.disconnect();
       window.removeEventListener("scroll", applyScrollOffset);
