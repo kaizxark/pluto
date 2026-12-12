@@ -222,11 +222,17 @@ export default function ListenClient({
     <div className="mw-page-enter w-full px-3.5 py-4 pb-28 sm:px-6 sm:py-6 lg:px-10 xl:px-14">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-8 xl:col-span-9 min-w-0">
-          {/* Persistent overlay aligns over this 16:9 stage */}
-          <div
-            id="pluto-player-slot"
-            className="mw-watch-slot relative aspect-video w-full rounded-2xl bg-black/80"
-          />
+          {/* Persistent overlay aligns over this square now-playing stage */}
+          <div className="flex justify-center">
+            <div
+              id="pluto-player-slot"
+              className={`mw-watch-slot relative w-full rounded-2xl bg-black/80 ${
+                playbackMode === "video"
+                  ? "aspect-video max-w-[56rem]"
+                  : "aspect-square max-w-[30rem]"
+              }`}
+            />
+          </div>
 
           {/* Liquid Glass Transport Deck */}
           <div className="apple-glass space-y-3 rounded-2xl p-4">
@@ -357,12 +363,12 @@ export default function ListenClient({
                     {playbackMode === "video" ? (
                       <>
                         <Music className="h-3.5 w-3.5 text-[#7dd3fc]" />
-                        <span>Song Mode</span>
+                        <span>Artwork</span>
                       </>
                     ) : (
                       <>
                         <Film className="h-3.5 w-3.5 text-[#7dd3fc]" />
-                        <span>Video Mode</span>
+                        <span>Video</span>
                       </>
                     )}
                   </button>

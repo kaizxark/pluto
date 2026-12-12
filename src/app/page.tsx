@@ -52,7 +52,7 @@ export default async function HomePage() {
 
         <HomeCardRow
           title="New drops"
-          subtitle="Fresh songs, albums, and music videos, filtered your way."
+          subtitle="Fresh songs, albums, and playlists, filtered your way."
           items={newDrops}
           filterable
         />

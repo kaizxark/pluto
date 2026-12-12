@@ -30,7 +30,7 @@ export default async function DeferredHomeRows() {
       />
       <HomeCardRow
         title="Trending Music Videos"
-        subtitle="Official music videos in crisp theater playback."
+        subtitle="Music videos from artists trending on Pluto."
         items={musicVideos}
       />
       <HomeCardRow

@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Pluto — Stream Music Free",
     short_name: "Pluto",
     description:
-      "Fast cinema-grade music streaming with millions of songs, albums, synced lyrics, and continuous radio.",
+      "Fast music streaming with millions of songs, albums, synced lyrics, and continuous radio.",
     start_url: "/",
     scope: "/",
     display: "standalone",

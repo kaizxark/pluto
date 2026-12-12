@@ -594,15 +594,6 @@ html[data-focus-mode="keyboard"] :where(a, button, select):focus-visible {
   .mw-card:hover { transform: translate3d(0, -4px, 0); }
 }
 
-@media (max-width: 1023px) and (min-height: 540px) {
-  .mw-watch-slot {
-    position: sticky;
-    top: 60px;
-    z-index: 30;
-    box-shadow: 0 -20px 0 8px #05070c;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

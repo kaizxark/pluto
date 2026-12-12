@@ -39,8 +39,8 @@ const FILTERS: Array<{ id: SearchFilter; label: string }> = [
   { id: "albums", label: "Albums" },
   { id: "artists", label: "Artists" },
   { id: "playlists", label: "Playlists" },
-  { id: "videos", label: "Videos" },
   { id: "audius", label: "Free Audio" },
+  { id: "videos", label: "Music Videos" },
 ];
 
 const clientCache = new Map<string, SearchPageResult>();

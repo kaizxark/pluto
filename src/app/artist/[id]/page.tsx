@@ -131,7 +131,7 @@ export default async function ArtistPage({
 
         <HomeCardRow
           title="Music Videos"
-          subtitle="Watch official videos in theater mode."
+          subtitle="Official music videos from this artist."
           items={videoCards}
         />
 
