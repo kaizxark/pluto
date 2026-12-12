@@ -133,7 +133,7 @@ export default function PersonalizedForYou() {
         </div>
       ) : (
         <div className="flex flex-col">
-          {items.map((item) => (
+          {items.slice(0, 6).map((item) => (
             <MusicListRow key={item.id} item={item} queueContext={queueTracks} />
           ))}
         </div>

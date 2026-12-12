@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import MusicListRow from "@/components/MusicListRow";
 import type { MusicCardItem, MusicTrack } from "@/lib/music-types";
 import { setMusicPreviewsFromCards } from "@/lib/client-music-cache";
@@ -11,6 +12,8 @@ interface HomeCardRowProps {
   items: MusicCardItem[];
   ranked?: boolean;
   filterable?: boolean;
+  limit?: number;
+  seeAllHref?: string;
 }
 
 export default function HomeCardRow({
@@ -19,6 +22,8 @@ export default function HomeCardRow({
   items,
   ranked = false,
   filterable = false,
+  limit = 6,
+  seeAllHref = "/search",
 }: HomeCardRowProps) {
   const [filter, setFilter] = useState<"ALL" | "SONGS" | "ALBUMS" | "VIDEOS">("ALL");
 
@@ -38,7 +43,9 @@ export default function HomeCardRow({
       })
     : items;
 
-  const queueTracks = filtered
+  const visible = filtered.slice(0, ranked ? Math.max(limit, 10) : limit);
+
+  const queueTracks = visible
     .map((i) => i.track)
     .filter((t): t is MusicTrack => Boolean(t));
 
@@ -56,6 +63,7 @@ export default function HomeCardRow({
           )}
         </div>
 
+        <div className="flex items-center gap-2">
         {filterable && (
           <div className="flex items-center gap-1.5">
             {(
@@ -81,10 +89,17 @@ export default function HomeCardRow({
             ))}
           </div>
         )}
+          <Link
+            href={seeAllHref}
+            className="shrink-0 text-[11px] font-semibold text-white/45 transition hover:text-white"
+          >
+            See all
+          </Link>
+        </div>
       </div>
 
       <div className="flex flex-col">
-        {filtered.map((item, idx) => (
+        {visible.map((item, idx) => (
           <MusicListRow
             key={`${item.kind}-${item.id}`}
             item={item}
