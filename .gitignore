@@ -1,30 +1,67 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
+# Shiny: files that never belong in the repository.
 
-# next.js
-/.next/
-/out/
-/build
+# Gradle
+.gradle/
+build/
+*/build/
+.kotlin/
 
-# misc
-.DS_Store
+# Android Studio / IntelliJ
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+.navigation/
+*.hprof
+
+# Machine-specific configuration
+local.properties
+keystore.properties
+
+# Signing keys stay outside the repository
+*.jks
+*.keystore
+*.p12
+*.pepk
 *.pem
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+# Firebase / Google services configuration is per project: supply your own (see SETUP.md).
+# CI restores it from the GOOGLE_SERVICES_JSON_BASE64 secret.
+google-services.json
 
-# env files
-.env*
+# Built APKs and bundles go to CI artifacts or releases, not git
+*.apk
+*.aab
+*.ap_
+*.dex
 
-# vercel
-.vercel
+# Logs and profiling output
+*.log
+*.trace
+*.perfetto-trace
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# Environment and secrets
+.env
+.env.*
+.dev.vars
+
+# Node / Cloudflare Workers (server/)
+node_modules/
+.wrangler/
+
+# Python (scripts/)
+__pycache__/
+*.pyc
+
+# Editors, assistants and operating systems
+.vscode/
+.claude/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local working files (APKs, handoff notes, screenshots)
+_local/
+Shiny.apk

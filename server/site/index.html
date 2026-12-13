@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shiny · Free music app for Android</title>
+<meta name="description" content="Shiny is a free, open-source music app for Android. Millions of songs, synced lyrics, offline downloads and Listen Together. No ads, and no account needed.">
+<meta name="theme-color" content="#f5f5f7" id="theme-color">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://shinymusic.in/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shiny">
+<meta property="og:url" content="https://shinymusic.in/">
+<meta property="og:title" content="Shiny · Free music app for Android">
+<meta property="og:description" content="Millions of songs, synced lyrics, offline downloads and Listen Together. No ads, no account, open source.">
+<meta property="og:image" content="https://shinymusic.in/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+})();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Shiny","operatingSystem":"Android 8.0 or later","applicationCategory":"MultimediaApplication","url":"https://shinymusic.in/","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+</script>
+<style>
+:root {
+  --bg: #ffffff;
+  --stage-top: #f5f5f7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, .09);
+  --fill: rgba(118, 118, 128, .12);
+  --link: #d1123f;
+  --glass: rgba(255, 255, 255, .68);
+  --glass-edge: rgba(0, 0, 0, .07);
+  --glass-rim: rgba(255, 255, 255, .95);
+  --chip-top: #3a3a3c;
+  --chip-bottom: #0b0b0c;
+  --chip-text: #ffffff;
+  --chip-rim: rgba(255, 255, 255, .22);
+  --thumb-top: #ffffff;
+  --thumb-bottom: #f2f2f4;
+  --thumb-rim: #ffffff;
+  --reflect: .15;
+  --floor: rgba(0, 0, 0, .07);
+  --drop: rgba(0, 0, 0, .28);
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --gutter: clamp(16px, 4vw, 40px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --stage-top: #121214;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --line: rgba(255, 255, 255, .12);
+    --fill: rgba(118, 118, 128, .24);
+    --link: #ff5c7a;
+    --glass: rgba(30, 30, 32, .62);
+    --glass-edge: rgba(255, 255, 255, .1);
+    --glass-rim: rgba(255, 255, 255, .14);
+    --chip-top: #ffffff;
+    --chip-bottom: #dcdce0;
+    --chip-text: #000000;
+    --chip-rim: rgba(255, 255, 255, 1);
+    --thumb-top: #636366;
+    --thumb-bottom: #48484a;
+    --thumb-rim: rgba(255, 255, 255, .22);
+    --reflect: .26;
+    --floor: rgba(160, 120, 200, .16);
+    --drop: rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --stage-top: #121214;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --line: rgba(255, 255, 255, .12);
+  --fill: rgba(118, 118, 128, .24);
+  --link: #ff5c7a;
+  --glass: rgba(30, 30, 32, .62);
+  --glass-edge: rgba(255, 255, 255, .1);
+  --glass-rim: rgba(255, 255, 255, .14);
+  --chip-top: #ffffff;
+  --chip-bottom: #dcdce0;
+  --chip-text: #000000;
+  --chip-rim: rgba(255, 255, 255, 1);
+  --thumb-top: #636366;
+  --thumb-bottom: #48484a;
+  --thumb-rim: rgba(255, 255, 255, .22);
+  --reflect: .26;
+  --floor: rgba(160, 120, 200, .16);
+  --drop: rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.55 var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 8px; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 12px var(--gutter) 0;
+  pointer-events: none;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1120px;
+  height: 56px;
+  margin: 0 auto;
+  padding: 0 8px 0 10px;
+  border-radius: 999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-edge),
+    inset 0 1px 0 var(--glass-rim),
+    0 8px 24px -12px rgba(0, 0, 0, .18);
+  pointer-events: auto;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  text-decoration: none;
+}
+.brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--glass-edge), 0 2px 6px rgba(0, 0, 0, .18);
+}
+.bar-end { display: flex; align-items: center; gap: 8px; }
+.github {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--chip-top), var(--chip-bottom));
+  color: var(--chip-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 var(--chip-rim),
+    0 1px 2px rgba(0, 0, 0, .2),
+    0 6px 16px -8px rgba(0, 0, 0, .45);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.github:hover { transform: translateY(-1px); }
+.github:active { transform: translateY(0) scale(.98); }
+.github svg { width: 18px; height: 18px; }
+.theme {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.theme:hover { background: var(--line); }
+.theme svg { width: 18px; height: 18px; }
+.theme .sun { display: none; }
+:root[data-theme="dark"] .theme .sun { display: block; }
+:root[data-theme="dark"] .theme .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme .sun { display: block; }
+  :root:not([data-theme="light"]) .theme .moon { display: none; }
+}
+
+.hero {
+  --w: clamp(210px, (100vh - 110px) / 2.6, 300px);
+  --w: clamp(210px, (100svh - 110px) / 2.6, 300px);
+  position: relative;
+  overflow: hidden;
+  margin-top: -68px;
+  padding-top: 68px;
+  background: linear-gradient(180deg, var(--stage-top), var(--bg) 78%);
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: end;
+  gap: 32px;
+  max-width: 1120px;
+  min-height: calc(100vh - 68px);
+  min-height: calc(100svh - 68px);
+  margin: 0 auto;
+  padding: 24px var(--gutter) 0;
+}
+.copy { align-self: center; padding-bottom: calc(var(--w) * .45); }
+h1 {
+  font-size: clamp(40px, 4.6vw, 64px);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+h1 span { display: block; }
+.lede {
+  max-width: 34ch;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.45;
+}
+.download {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  margin-top: 32px;
+  padding: 0 28px 0 24px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff5577 0%, #e3204b 50%, #c5163d 100%);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: 0 1px 1px rgba(110, 0, 25, .35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .5),
+    inset 0 -1px 0 rgba(90, 0, 20, .25),
+    0 1px 2px rgba(120, 0, 30, .3),
+    0 12px 28px -10px rgba(227, 32, 75, .75);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.download::before {
+  content: "";
+  position: absolute;
+  inset: 1px 1px 52% 1px;
+  z-index: -1;
+  border-radius: 999px 999px 24px 24px / 999px 999px 12px 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .04));
+}
+.download::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .32) 50%, transparent 65%);
+  transform: translateX(-110%);
+}
+.download:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -1px 0 rgba(90, 0, 20, .25), 0 1px 2px rgba(120, 0, 30, .3), 0 16px 34px -10px rgba(227, 32, 75, .85); }
+.download:hover::after { transform: translateX(110%); transition: transform .9s var(--ease); }
+.download:active { transform: translateY(0) scale(.98); }
+.download svg { width: 20px; height: 20px; }
+.meta { margin-top: 16px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: calc(var(--w) * .45);
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: calc(var(--w) * .45 - var(--w) * .3);
+  height: calc(var(--w) * .6);
+  background: radial-gradient(closest-side, var(--floor), transparent);
+  pointer-events: none;
+}
+.device { position: relative; margin: 0; }
+.device::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -6px;
+  height: 12px;
+  background: radial-gradient(closest-side, var(--drop), transparent);
+  pointer-events: none;
+}
+.device-back {
+  z-index: 0;
+  margin-right: calc(var(--w) * -.36);
+  margin-bottom: calc(var(--w) * .07);
+  transform: scale(.9);
+  transform-origin: 50% 100%;
+  filter: brightness(.86);
+}
+.device-front { z-index: 1; }
+.phone {
+  position: relative;
+  width: var(--w);
+  padding: calc(var(--w) * .032);
+  border-radius: calc(var(--w) * .16);
+  background: linear-gradient(145deg, #55555b 0%, #1d1d20 20%, #0c0c0e 58%, #2c2c31 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .16),
+    inset 0 1.5px 0 rgba(255, 255, 255, .24),
+    0 40px 60px -30px rgba(0, 0, 0, .5);
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 20;
+  border-radius: calc(var(--w) * .13);
+  background: #000;
+}
+.screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.screen::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--w) * .03);
+  left: 50%;
+  width: calc(var(--w) * .042);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2a2a33, #050506 70%);
+  transform: translateX(-50%);
+}
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .04) 36%, transparent 36.3%);
+  pointer-events: none;
+}
+.mirror {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, var(--reflect)) 0%, transparent 21%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, var(--reflect)) 0%, transparent 21%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+  pointer-events: none;
+}
+.mirror .screen::after { display: none; }
+
+.band { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+.band h2 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+
+.features { padding-top: clamp(72px, 10vw, 128px); }
+.features ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 32px;
+  margin-top: 40px;
+}
+.features li { padding-top: 18px; border-top: 1px solid var(--line); }
+.features h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.features p { margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+.news {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 32px 64px;
+  padding-top: clamp(88px, 12vw, 152px);
+  padding-bottom: clamp(88px, 12vw, 140px);
+}
+.news-head { align-self: start; position: sticky; top: 100px; }
+.versions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.seg {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--fill);
+}
+.seg-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 4);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--thumb-top), var(--thumb-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--thumb-rim),
+    0 1px 2px rgba(0, 0, 0, .14),
+    0 4px 10px rgba(0, 0, 0, .08);
+  transform: translateX(calc(var(--i, 0) * 100%));
+}
+.seg.ready .seg-thumb { transition: transform .45s var(--ease), opacity .2s; }
+.seg.off .seg-thumb { opacity: 0; }
+.seg button {
+  position: relative;
+  appearance: none;
+  height: 38px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 500 15px var(--font);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color .2s;
+}
+.seg button:hover { color: var(--text); }
+.seg button[aria-selected="true"] { color: var(--text); font-weight: 600; }
+.older { position: relative; display: inline-flex; }
+.older select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 44px;
+  padding: 0 36px 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--muted);
+  font: 500 15px var(--font);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color .2s;
+}
+.older select:hover { color: var(--text); }
+.older::after {
+  content: "";
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -6px;
+  border-right: 1.6px solid var(--muted);
+  border-bottom: 1.6px solid var(--muted);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.older.active select {
+  color: var(--text);
+  font-weight: 600;
+  background: linear-gradient(180deg, var(--thumb-top), var(--thumb-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--thumb-rim),
+    0 1px 2px rgba(0, 0, 0, .14),
+    0 4px 10px rgba(0, 0, 0, .08);
+}
+.older.active::after { border-color: var(--text); }
+.all {
+  display: block;
+  width: max-content;
+  margin-top: 20px;
+  color: var(--link);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.all:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.release:not([hidden]) { animation: show .35s var(--ease); }
+@keyframes show { from { opacity: 0; transform: translateY(6px); } }
+.release-date { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.release-summary {
+  margin-top: 8px;
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.release h3 { margin-top: 32px; font-size: 17px; font-weight: 600; }
+.release li {
+  position: relative;
+  margin-top: 10px;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.release li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: .55;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px var(--gutter) 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+footer a { text-underline-offset: 3px; }
+footer a:hover { color: var(--text); }
+
+@media (max-width: 1000px) {
+  .features ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero { --w: min(52vw, 250px); }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 48px; min-height: 0; padding-top: 48px; }
+  .copy { padding-bottom: 0; text-align: center; }
+  .lede { margin-left: auto; margin-right: auto; }
+  .news { grid-template-columns: minmax(0, 1fr); }
+  .news-head { position: static; }
+}
+@media (max-width: 520px) {
+  .bar { height: 52px; }
+  .brand img { width: 32px; height: 32px; }
+  .github { height: 38px; padding: 0 16px 0 12px; }
+  .theme { width: 38px; height: 38px; }
+  .hero { --w: min(56vw, 240px); }
+  .hero-inner { padding-top: 40px; }
+  .download { width: 100%; max-width: 340px; justify-content: center; }
+  .features ul { gap: 28px 20px; }
+  .features h3 { font-size: 16px; }
+  .features p { font-size: 14px; }
+  .seg { display: grid; flex: 1; }
+  .seg button { padding: 0 8px; }
+  .older select { padding: 0 32px 0 14px; }
+  .older::after { right: 14px; }
+  footer { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .github, .download, .seg.ready .seg-thumb { transition: none; }
+  .download:hover::after { transform: translateX(-110%); transition: none; }
+  .release:not([hidden]) { animation: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="bar" aria-label="Main">
+    <a class="brand" href="/"><img src="/icon-256.webp" alt="" width="36" height="36">Shiny</a>
+    <div class="bar-end">
+      <a class="github" href="https://github.com/lastdaytheOG/Shiny" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <button class="theme" type="button" aria-label="Switch between light and dark">
+        <svg class="moon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-inner">
+      <div class="copy">
+        <h1 id="title"><span>All your music.</span> <span>None of the ads.</span></h1>
+        <p class="lede">Stream millions of songs, follow the lyrics and listen with friends. Free, open source, no account.</p>
+        <a class="download" href="/download">
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg>
+          Download APK
+        </a>
+        <p class="meta">Version <span data-version>1.2.8</span> · Android 8.0 or later</p>
+      </div>
+
+      <div class="stage">
+        <figure class="device device-back">
+          <div class="phone"><div class="screen"><img src="/screens/album.webp" alt="An album page in Shiny" width="720" height="1600"></div></div>
+          <div class="phone mirror" aria-hidden="true"><div class="screen"><img src="/screens/album.webp" alt="" width="720" height="1600"></div></div>
+        </figure>
+        <figure class="device device-front">
+          <div class="phone"><div class="screen"><img src="/screens/now-playing.webp" alt="Shiny's Now Playing screen" width="720" height="1600" fetchpriority="high"></div></div>
+          <div class="phone mirror" aria-hidden="true"><div class="screen"><img src="/screens/now-playing.webp" alt="" width="720" height="1600"></div></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band features" aria-labelledby="features-title">
+    <h2 id="features-title">What's inside</h2>
+    <ul>
+      <li><h3>Millions of songs</h3><p>Search, browse and see the charts for your country.</p></li>
+      <li><h3>Lyrics in time</h3><p>Synced lyrics that follow the song, even after you seek.</p></li>
+      <li><h3>Offline downloads</h3><p>Keep songs, albums and playlists for no signal.</p></li>
+      <li><h3>Listen Together</h3><p>Play the same song with friends, in sync.</p></li>
+      <li><h3>Spotify import</h3><p>Bring your playlists over in a few taps.</p></li>
+      <li><h3>Your own files</h3><p>FLAC, MP3 and M4A on your phone, in one library.</p></li>
+      <li><h3>Name that song</h3><p>Hear something nearby and play it in one tap.</p></li>
+      <li><h3>Equaliser</h3><p>Bass, reverb, Slowed and 8D, all built in.</p></li>
+    </ul>
+  </section>
+
+  <section class="band news" id="whats-new" aria-labelledby="log-title">
+    <div class="news-head">
+      <h2 id="log-title">What's new</h2>
+      <div class="versions">
+        <div class="seg" role="tablist" aria-label="Versions">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button role="tab" id="tab-128" aria-controls="v128" aria-selected="true">1.2.8</button>
+          <button role="tab" id="tab-127" aria-controls="v127" aria-selected="false" tabindex="-1">1.2.7</button>
+          <button role="tab" id="tab-126" aria-controls="v126" aria-selected="false" tabindex="-1">1.2.6</button>
+          <button role="tab" id="tab-125" aria-controls="v125" aria-selected="false" tabindex="-1">1.2.5</button>
+        </div>
+        <label class="older">
+          <select aria-label="Older versions">
+            <option value="" selected disabled hidden>Older</option>
+            <option value="v124">1.2.4</option>
+          </select>
+        </label>
+      </div>
+      <a class="all" href="https://github.com/lastdaytheOG/Shiny/releases" rel="noopener">All releases on GitHub</a>
+    </div>
+
+    <div class="releases">
+      <article class="release" id="v128" role="tabpanel" aria-labelledby="tab-128">
+        <p class="release-date">Version 1.2.8 · October 2026</p>
+        <p class="release-summary">Downloads that keep their covers offline, Autoplay without a connection, and your full Top Songs list.</p>
+        <h3>New</h3>
+        <ul>
+          <li>Top Songs in Listening Stats opens the full list, with play counts.</li>
+          <li>Autoplay keeps going offline with your downloaded and on-device songs.</li>
+        </ul>
+        <h3>Improved</h3>
+        <ul>
+          <li>Downloaded songs keep their covers, even offline.</li>
+          <li>Less battery use with a Shiny widget on the home screen.</li>
+          <li>Shorter, simpler Settings, and Advanced is hidden.</li>
+        </ul>
+        <h3>Fixed</h3>
+        <ul>
+          <li>Song counts on Home and in Library now match their pages.</li>
+          <li>Signing in to YouTube no longer starts over on some phones.</li>
+          <li>Lists say “1 song” instead of “1 songs”.</li>
+        </ul>
+      </article>
+
+      <article class="release" id="v127" role="tabpanel" aria-labelledby="tab-127" hidden>
+        <p class="release-date">Version 1.2.7 · October 2026</p>
+        <p class="release-summary">A calmer queue, and playlists that play all the way through.</p>
+        <h3>New</h3>
+        <ul>
+          <li>Up Next is one list: what you played, what's playing and what's next.</li>
+          <li>Queue mode gives the list the whole screen on a dark background.</li>
+          <li>Every song in the queue has Play Next, Remove and Clear, with undo.</li>
+        </ul>
+        <h3>Improved</h3>
+        <ul>
+          <li>Long playlists load in full, even with Autoplay off.</li>
+          <li>Shuffle keeps its order as songs are added or load.</li>
+          <li>Shuffle, Repeat and Autoplay sit together at the top of the queue.</li>
+          <li>Long-press and drag to reorder songs.</li>
+        </ul>
+        <h3>Fixed</h3>
+        <ul>
+          <li>Songs were sometimes skipped or played twice when a playlist started while still loading.</li>
+          <li>The queue could show the same songs twice for a moment.</li>
+        </ul>
+      </article>
+
+      <article class="release" id="v126" role="tabpanel" aria-labelledby="tab-126" hidden>
+        <p class="release-date">Version 1.2.6 · 22 October 2026</p>
+        <p class="release-summary">A cleaner Home and more dependable playback controls.</p>
+        <h3>New</h3>
+        <ul>
+          <li>Hold and drag along the tab bar to move between tabs.</li>
+        </ul>
+        <h3>Improved</h3>
+        <ul>
+          <li>Home is cleaner: Your Week, Surprise Me and the mood picker are gone.</li>
+          <li>Shuffle, Repeat and Autoplay behave the same every time and stay in sync with the queue.</li>
+          <li>What's New no longer pops up after an update. It's in Settings → About.</li>
+        </ul>
+        <h3>Fixed</h3>
+        <ul>
+          <li>A crash in the lyrics view.</li>
+          <li>A crash when adding a song whose artist name has unusual characters to a playlist.</li>
+        </ul>
+      </article>
+
+      <article class="release" id="v125" role="tabpanel" aria-labelledby="tab-125" hidden>
+        <p class="release-date">Version 1.2.5 · 10 October 2026</p>
+        <p class="release-summary">A small fix so Shiny can update itself again.</p>
+        <h3>Fixed</h3>
+        <ul>
+          <li>The in-app update checker finds new versions again.</li>
+        </ul>
+        <h3>Improved</h3>
+        <ul>
+          <li>Faster APK downloads from this site.</li>
+        </ul>
+      </article>
+
+      <article class="release" id="v124" aria-label="Version 1.2.4" hidden>
+        <p class="release-date">Version 1.2.4 · 10 October 2026</p>
+        <p class="release-summary">A rebuilt Shiny: a new design on every screen, friends and Discord, and an appearance you can make your own.</p>
+        <h3>New</h3>
+        <ul>
+          <li>Home, Library, Search, Now Playing and Settings rebuilt with one design.</li>
+          <li>Add friends, see what they're playing and let people listen along from Discord.</li>
+          <li>Appearance settings with a live preview: accent colour, glow, material and size.</li>
+          <li>A new panel to choose where music plays, including Bluetooth devices.</li>
+          <li>Charts follow your country, and Home learns from your very first play.</li>
+          <li>Smart Shuffle, a download folder you choose, and export to MP3.</li>
+          <li>Tap the time in the player to switch between time left and song length.</li>
+        </ul>
+        <h3>Improved</h3>
+        <ul>
+          <li>Shiny opens faster, and songs start playing sooner.</li>
+          <li>Crossfade waits until the next song is ready.</li>
+          <li>Update notifications open straight into Shiny.</li>
+        </ul>
+        <h3>Fixed</h3>
+        <ul>
+          <li>Lyrics stay in time after you seek.</li>
+          <li>Songs on your phone no longer skip when Shiny can't read them. It asks for access instead.</li>
+          <li>Sharing some playlists and albums no longer crashes the app.</li>
+          <li>Songs opened from another app no longer get replaced by your old queue.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>No ads. Your history and playlists stay on your phone. Crash reports are anonymous.</span>
+  <span>Open source under <a href="https://github.com/lastdaytheOG/Shiny/blob/main/LICENSE" rel="noopener">GPL-3.0</a></span>
+</footer>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var seg = document.querySelector(".seg");
+  var older = document.querySelector(".older");
+  var olderSelect = older.querySelector("select");
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".release"));
+
+  function show(id) {
+    panels.forEach(function (p) { p.hidden = p.id !== id; });
+  }
+
+  function select(tab, focus) {
+    tabs.forEach(function (t, i) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      if (on) seg.style.setProperty("--i", i);
+    });
+    show(tab.getAttribute("aria-controls"));
+    seg.classList.remove("off");
+    older.classList.remove("active");
+    olderSelect.value = "";
+    if (focus) tab.focus();
+  }
+
+  olderSelect.addEventListener("change", function () {
+    if (!olderSelect.value) return;
+    tabs.forEach(function (t, i) {
+      t.setAttribute("aria-selected", "false");
+      t.tabIndex = i === 0 ? 0 : -1;
+    });
+    show(olderSelect.value);
+    seg.classList.add("off");
+    older.classList.add("active");
+  });
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { select(tab); });
+    tab.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (step) select(tabs[(i + step + tabs.length) % tabs.length], true);
+    });
+  });
+  requestAnimationFrame(function () { seg.classList.add("ready"); });
+
+  var root = document.documentElement;
+  var meta = document.getElementById("theme-color");
+  var dark = matchMedia("(prefers-color-scheme: dark)");
+  function current() { return root.getAttribute("data-theme") || (dark.matches ? "dark" : "light"); }
+  function paint() { meta.content = current() === "dark" ? "#121214" : "#f5f5f7"; }
+  paint();
+  dark.addEventListener("change", paint);
+  document.querySelector(".theme").addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    paint();
+  });
+
+  fetch("/update.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (u) {
+      if (u && u.versionName) document.querySelector("[data-version]").textContent = u.versionName;
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

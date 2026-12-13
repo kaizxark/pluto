@@ -1,0 +1,40 @@
+# Shiny social server. Deploy with `npm run deploy` from server/ after `npx wrangler login`.
+name = "shiny-social"
+main = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# Shiny's own domain (Cloudflare zone shinymusic.in, active 2026-09-27). Routes, not custom domains: the
+# zone still holds the proxied records imported from GoDaddy, and a route answers before they are ever used.
+routes = [
+  { pattern = "shinymusic.in/*", zone_name = "shinymusic.in" },
+  { pattern = "www.shinymusic.in/*", zone_name = "shinymusic.in" },
+]
+
+# The website (site/index.html and its images). A request that matches a file here is answered with it;
+# everything else (/download, /watch, /u/NAME, /v1/..., /.well-known/...) falls through to the Worker.
+[assets]
+directory = "./site"
+
+[vars]
+# Public web address. Pages, badges, listen-along links and invites are built on it.
+WEB_BASE = "https://shinymusic.in"
+# Google OAuth *Web* client IDs accepted as the ID token audience, comma-separated.
+GOOGLE_CLIENT_IDS = "971028658395-vk5qhva85bct39tpk5b5ipdbdv5e7dcg.apps.googleusercontent.com"
+# For /.well-known/assetlinks.json: app packages and their signing certificate SHA-256 fingerprints.
+ANDROID_PACKAGES = "com.kaizxark.pluto,com.kaizxark.pluto.debug"
+# Set only after Pluto creates its own signing keys; never copy the upstream Shiny fingerprints.
+ANDROID_CERT_SHA256 = ""
+APP_DOWNLOAD_URL = "https://github.com/kaizxark/pluto/releases/latest"
+# Listen Together's session server (server/together); /j/CODE invite pages come from it.
+TOGETHER_BASE = "https://shiny-together.shinymusic.workers.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shiny-social"
+# Created 2026-09-27 on the shinymusic Cloudflare account.
+database_id = "748422ae-51bf-4fb9-a0f5-caeffeac3ef2"
+
+# Listen Together's session server, called directly for /j/CODE invite pages.
+[[services]]
+binding = "TOGETHER"
+service = "shiny-together"
