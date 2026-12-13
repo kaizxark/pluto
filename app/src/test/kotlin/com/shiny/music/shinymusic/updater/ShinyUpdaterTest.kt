@@ -32,7 +32,7 @@ class ShinyUpdaterTest {
 
         assertEquals("application/vnd.github+json", connection.requestHeaders["Accept"])
         assertEquals("2022-11-28", connection.requestHeaders["X-GitHub-Api-Version"])
-        assertEquals("Shiny-Updater", connection.requestHeaders["User-Agent"])
+        assertEquals("Pluto-Updater", connection.requestHeaders["User-Agent"])
     }
 
     private class RecordingConnection : HttpURLConnection(URL("http://localhost")) {
