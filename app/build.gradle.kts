@@ -31,6 +31,16 @@ val gitTreeDirty: Boolean = gitOutput("status", "--porcelain")?.isNotEmpty() ?: 
 val sourceCodeUrl: String = (project.findProperty("pluto.sourceCodeUrl") as String?)
     .orEmpty().trim().takeIf { it.startsWith("https://") }.orEmpty()
 
+// The upstream PoToken client key is intentionally not stored in source or public CI.
+// A private local build may supply it through a user-level Gradle property or environment variable.
+val poTokenGoogleApiKey = (
+    providers.gradleProperty("pluto.poTokenGoogleApiKey").orNull
+        ?: providers.environmentVariable("PLUTO_GOOGLE_API_KEY").orNull
+).orEmpty().trim()
+val escapedPoTokenGoogleApiKey = poTokenGoogleApiKey
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+
 if (hasGoogleServicesConfig) {
     apply(plugin = "com.google.gms.google-services")
     apply(plugin = "com.google.firebase.crashlytics")
@@ -66,6 +76,9 @@ android {
         // gradle.properties once it is deployed; users can also override it in Settings.
         val togetherUrl = (project.findProperty("shiny.together.url") as String?).orEmpty().trimEnd('/')
         buildConfigField("String", "TOGETHER_SERVER_URL", "\"$togetherUrl\"")
+
+        // Supplied privately for local builds; absent from the repository and public CI artifacts.
+        buildConfigField("String", "GOOGLE_API_KEY", "\"$escapedPoTokenGoogleApiKey\"")
 
         // Shown in Settings > About, so a user can find the source of exactly this build.
         buildConfigField("String", "SOURCE_CODE_URL", "\"$sourceCodeUrl\"")

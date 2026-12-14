@@ -27,6 +27,8 @@ chmod +x gradlew
 
 The APK is under `app/build/outputs/apk/universalFoss/debug/`. This is the recommended build for testing: it uses the Android debug signing key and does not need Google services or a release key. Its installed application ID is `com.kaizxark.pluto.debug`.
 
+The upstream PoToken flow's Google API key is not stored in this repository or supplied to public CI. A private local build may set `PLUTO_GOOGLE_API_KEY` or the Gradle property `pluto.poTokenGoogleApiKey` (prefer a user-level `~/.gradle/gradle.properties` entry rather than this repository). The value is compiled into the APK and can be extracted; restrict any key in Google Cloud and never put it in a public build artifact. Without it, the request omits `x-goog-api-key` and PoToken generation may not work.
+
 If `~/.android/debug.keystore` is missing, create the standard local debug key (the CI workflow generates an ephemeral one automatically):
 
 ```bash
